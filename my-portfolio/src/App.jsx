@@ -16,6 +16,7 @@ import customerCompilation2 from './assets/customer-compilation-2.png';
 import founderVoiceMemo from './assets/founder-voice-memo.png';
 import ironbloodWebcamReaction from './assets/ironblood-webcam-reaction.png';
 import nsb11mViews from './assets/nsb-1-1m-views.png';
+import rg14TomorrowlandRoblox from './assets/rg14-tomorrowland-roblox.png';
 import ryanHeadshot from './assets/ryan-headshot.jpg';
 import coupleHusbandVoiceover from './assets/couple-husband-voiceover.png';
 import ironbloodAd1 from './assets/ironblood-ad-1.png';
@@ -116,7 +117,7 @@ function VideoCard({ video, accent, index, onClick }) {
       )}
       <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "20px 14px 16px", background: "linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%)" }}>
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "8px" }}>
-          <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "12px", fontWeight: 500, color: hovered ? "#fff" : "rgba(255,255,255,0.7)", lineHeight: 1.3, transition: "color 0.3s ease", flex: 1 }}>{video.title}</div>
+          <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "12px", fontWeight: 500, color: hovered ? "#fff" : "rgba(255,255,255,0.7)", lineHeight: 1.3, transition: "color 0.3s ease", flex: 1, whiteSpace: "pre-line" }}>{video.title}</div>
           {video.duration && (
             <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "9px", fontWeight: 500, color: "rgba(255,255,255,0.45)", letterSpacing: "0.5px", flexShrink: 0, paddingBottom: "1px" }}>{video.duration}</div>
           )}
@@ -543,7 +544,7 @@ export default function Portfolio() {
                 accent: "#FFB6C1",
                 persona: "Target persona: US males ages 25-32 into gaming and nerd culture. Data confirmed this was the top-performing segment.",
                 videos: [
-                  { title: "Standard Issue Suit Bully Hook", tag: "AI Generated Hook/Script", accent: "#FFB6C1", vimeoId: "1255061999", vimeoHash: "daad86ab39", thumbnailImg: ironbloodAd1 },
+                  { title: "Standard Issue Suit\nBully Hook", tag: "AI Gen Vid Format", accent: "#FFB6C1", vimeoId: "1255061999", vimeoHash: "daad86ab39", thumbnailImg: ironbloodAd1 },
                    { title: "AI Webcam Reaction", tag: "AI Creative", accent: "#FFB6C1", vimeoId: "1255061987", vimeoHash: "655ef6d33d", thumbnailImg: ironbloodWebcamReaction },
                   { title: "Suit Burn", tag: "We Grow Your Suit: Episode POV", accent: "#0C10E3", vimeoId: "1255062002", vimeoHash: "148c5cf5b4", thumbnailImg: ironbloodAd2 },
                   { title: "Training Arc", tag: "Hook Test", accent: "#C792EA", vimeoId: "1255061983", vimeoHash: "d6a0423004", thumbnailImg: ironbloodAd3 },
@@ -588,7 +589,8 @@ export default function Portfolio() {
                 persona: "Grew the account to 10K followers with gaming and streaming content. No formal strategy, just creating to express myself and have fun. It has since evolved into my personal brand account.",
                 videos: [
                   { title: "Valorant — Stereo Love Edit", tag: "2.9M Views", accent: "#0C10E3", tiktokId: "7150907108328803626", thumbnailImg: valorantEdit },
-                  { title: "Captions — Organic Social", tag: "Organic", accent: "#8B5CF6", vimeoId: "1190220650", vimeoHash: "f676b18d10", thumbnailImg: bayHellaTalent },
+                  { title: "Tomorrowland in Roblox", tag: "136.8K Views", accent: "#5B7EFF", vimeoId: "1255257041", vimeoHash: "d20e62b4ba", thumbnailImg: rg14TomorrowlandRoblox },
+                  { title: "Motion Graphics Freelance Project", tag: "Motion Graphics", accent: "#8B5CF6", vimeoId: "1190220650", vimeoHash: "f676b18d10", thumbnailImg: bayHellaTalent },
                 ],
               },
             ].map(({ label, subtitle, accent, videos, persona }) => (
