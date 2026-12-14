@@ -8,6 +8,12 @@ import appleUIMG from './assets/thumbnail apple ui motion graphics.png';
 import bayHellaTalent from './assets/THE BAY GOT HELLA TALENT thumbnail.png';
 import healthcareWorker from './assets/healthcare-worker.png';
 import founderCrumbAd from './assets/founder-crumb-ad.png';
+import founderDeadpan from './assets/founder-deadpan.png';
+import mostInterestingWoman from './assets/most-interesting-woman.png';
+import unawareStorytellingAd from './assets/unaware-storytelling-ad.png';
+import customerCompilation1 from './assets/customer-compilation-1.png';
+import customerCompilation2 from './assets/customer-compilation-2.png';
+import founderVoiceMemo from './assets/founder-voice-memo.png';
 import coupleHusbandVoiceover from './assets/couple-husband-voiceover.png';
 import ironbloodAd1 from './assets/ironblood-ad-1.png';
 import ironbloodAd2 from './assets/ironblood-ad-2.png';
@@ -29,13 +35,13 @@ const CREATIVES = [
   { title: "New Creative 3", accent: "#C792EA", vimeoId: "1255061983", vimeoHash: "d6a0423004", thumbnail: "🎬", duration: "", thumbnailImg: null },
   { title: "New Creative 4", accent: "#F472B6", vimeoId: "1255061988", vimeoHash: "333bbdd746", thumbnail: "🎬", duration: "", thumbnailImg: null },
   { title: "New Creative 5", accent: "#8B5CF6", vimeoId: "1255061994", vimeoHash: "0d8d830bf0", thumbnail: "🎬", duration: "", thumbnailImg: null },
-  { title: "Founder Voice Memo", accent: "#E8FF47", vimeoId: "1172421662", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
-  { title: "Most Interesting Woman in The World", accent: "#FFB6C1", vimeoId: "1172422458", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "Founder Voice Memo", accent: "#E8FF47", vimeoId: "1172421662", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: founderVoiceMemo },
+  { title: "Most Interesting Woman in The World", accent: "#FFB6C1", vimeoId: "1172422458", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: mostInterestingWoman },
   { title: "Founder Crumb Ad", accent: "#0C10E3", vimeoId: "1172422431", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
   { title: "Founder Deadpan", accent: "#C792EA", vimeoId: "1172421703", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
-  { title: "Unaware Storytelling Ad — Parachute Girl", accent: "#F472B6", vimeoId: "1173193985", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
-  { title: "Customer Compilation Persona 1", accent: "#8B5CF6", vimeoId: "1173905413", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
-  { title: "Customer Compilation Persona 2", accent: "#E8FF47", vimeoId: "1173907295", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "Unaware Storytelling Ad — Parachute Girl", accent: "#F472B6", vimeoId: "1173193985", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: unawareStorytellingAd },
+  { title: "Customer Compilation Persona 1", accent: "#8B5CF6", vimeoId: "1173905413", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: customerCompilation1 },
+  { title: "Customer Compilation Persona 2", accent: "#E8FF47", vimeoId: "1173907295", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: customerCompilation2 },
   { title: "Couple Husband Voiceover", accent: "#FFB6C1", vimeoId: "1172428494", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: coupleHusbandVoiceover },
 ];
 const CONTACTS = [
@@ -566,7 +572,7 @@ export default function Portfolio() {
                     { title: "Healthcare Worker", accent: "#8B5CF6", vimeoId: "1172418121", vimeoHash: "", thumbnail: "🎬", thumbnailImg: healthcareWorker },
                     { title: "Couple Husband Voiceover", accent: "#FFB6C1", vimeoId: "1172428494", vimeoHash: "", thumbnail: "🎬", thumbnailImg: coupleHusbandVoiceover },
                     { title: "Founder Crumb Ad", accent: "#0C10E3", vimeoId: "1172422431", vimeoHash: "", thumbnail: "🎬", thumbnailImg: founderCrumbAd },
-                    { title: "Founder Deadpan", accent: "#C792EA", vimeoId: "1172421703", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
+                    { title: "Founder Deadpan", accent: "#C792EA", vimeoId: "1172421703", vimeoHash: "", thumbnail: "🎬", thumbnailImg: founderDeadpan },
                     { title: "Most Interesting Woman in The World", accent: "#F472B6", vimeoId: "1172422458", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
                     { title: "Unaware Storytelling Ad", accent: "#8B5CF6", vimeoId: "1173193985", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
                     { title: "Customer Compilation Persona 1", accent: "#E8FF47", vimeoId: "1173905413", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
