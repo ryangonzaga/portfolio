@@ -6,6 +6,7 @@ import valorantTrend from './assets/2M views thumbnail.png';
 import neverDidThisBefore from './assets/Never did this before thumbnail.png';
 import appleUIMG from './assets/thumbnail apple ui motion graphics.png';
 import bayHellaTalent from './assets/THE BAY GOT HELLA TALENT thumbnail.png';
+import healthcareWorker from './assets/healthcare-worker.png';
 import coupleHusbandVoiceover from './assets/couple-husband-voiceover.png';
 import ironbloodAd1 from './assets/ironblood-ad-1.png';
 import ironbloodAd2 from './assets/ironblood-ad-2.png';
@@ -561,7 +562,7 @@ export default function Portfolio() {
                   description: "Crafting performance-driven video content across paid media, organic social, and website pages. Editing everything from UGC and influencer videos to founder-led, product-focused, storytelling, and AI-generated creatives. Collaborating closely with content creators, designers, and media buyers to shape ideas using generative AI tools, motion design, trend research, and color grading to deliver polished assets for web and mobile.",
                   skills: ["Premiere Pro", "After Effects", "Paid Social", "Content Strategy", "A/B Testing", "Capcut", "Generative AI", "Storytelling", "Davinci Resolve"],
                   videos: [
-                    { title: "Healthcare Worker", accent: "#8B5CF6", vimeoId: "1172418121", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
+                    { title: "Healthcare Worker", accent: "#8B5CF6", vimeoId: "1172418121", vimeoHash: "", thumbnail: "🎬", thumbnailImg: healthcareWorker },
                     { title: "Couple Husband Voiceover", accent: "#FFB6C1", vimeoId: "1172428494", vimeoHash: "", thumbnail: "🎬", thumbnailImg: coupleHusbandVoiceover },
                     { title: "Founder Crumb Ad", accent: "#0C10E3", vimeoId: "1172422431", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
                     { title: "Founder Deadpan", accent: "#C792EA", vimeoId: "1172421703", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
