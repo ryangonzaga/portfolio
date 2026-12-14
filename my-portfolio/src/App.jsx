@@ -14,7 +14,34 @@ const CREATIVES = [
   { title: "Valorant — Stereo Love Edit", accent: "#0C10E3", tiktokId: "7150907108328803626", thumbnail: "", duration: "00:37", thumbnailImg: valorantEdit },
   { title: "NSB CYDIA Tour", accent: "#C792EA", vimeoId: "1174981718", vimeoHash: "23ce46f126", thumbnail: "", duration: "00:23", thumbnailImg: nsbCydiaTour },
   { title: "Apple UI — Motion Graphics", accent: "#F472B6", vimeoId: "1175553459", vimeoHash: "10377d9e31", thumbnail: "", duration: "", thumbnailImg: appleUIMG },
-  { title: "Captions — Organic Social", accent: "#8B5CF6", vimeoId: "1190220650", vimeoHash: "f676b18d10", thumbnail: "", duration: "", thumbnailImg: bayHellaTalent },
+  { title: "Captions — Organic Social", accent: "#8B5CF6", vimeoId: "1190220650", vimeoHash: "f676b18d10", duration: "", thumbnailImg: bayHellaTalent },
+  { title: "New Creative 1", accent: "#FFB6C1", vimeoId: "1255061999", vimeoHash: "daad86ab39", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "New Creative 2", accent: "#0C10E3", vimeoId: "1255062002", vimeoHash: "148c5cf5b4", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "New Creative 3", accent: "#C792EA", vimeoId: "1255061983", vimeoHash: "d6a0423004", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "New Creative 4", accent: "#F472B6", vimeoId: "1255061988", vimeoHash: "333bbdd746", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "New Creative 5", accent: "#8B5CF6", vimeoId: "1255061994", vimeoHash: "0d8d830bf0", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "Healthcare Worker", accent: "#E8FF47", vimeoId: "1172418121", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "Couple Husband Voiceover", accent: "#FFB6C1", vimeoId: "1172428494", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "Treat Yourself Dupe", accent: "#0C10E3", vimeoId: "1172429520", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "Couple — Rotha & Bryce", accent: "#C792EA", vimeoId: "1172428081", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "ElisseSabillo", accent: "#F472B6", vimeoId: "1172420715", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "Customer Compilation Persona 1", accent: "#8B5CF6", vimeoId: "1173905413", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "BF Evergreen Engagement Rings", accent: "#E8FF47", vimeoId: "1173906659", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "Customer Compilation Persona 2", accent: "#FFB6C1", vimeoId: "1173907295", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "Valentine's Day UGC", accent: "#0C10E3", vimeoId: "1173905966", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "Founder Crumb Ad", accent: "#C792EA", vimeoId: "1172422431", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "Founder Deadpan", accent: "#F472B6", vimeoId: "1172421703", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "Charm Jewelry Comment Reply", accent: "#8B5CF6", vimeoId: "1172793728", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "Founder Voice Memo", accent: "#E8FF47", vimeoId: "1172421662", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "Intern Edits Ad", accent: "#FFB6C1", vimeoId: "1172421743", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "Spongebob Audio", accent: "#0C10E3", vimeoId: "1172431671", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "Fast Cut Intro — Presidents Day Flash Sale", accent: "#C792EA", vimeoId: "1173901306", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "The Shay Launch", accent: "#F472B6", vimeoId: "1172421610", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "Cute Cat Brainrot Ad", accent: "#8B5CF6", vimeoId: "1173905607", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "Most Interesting Woman in The World", accent: "#E8FF47", vimeoId: "1172422458", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "Unaware Storytelling Ad", accent: "#FFB6C1", vimeoId: "1173193985", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "AI Made a Song for Us", accent: "#0C10E3", vimeoId: "1172421526", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
+  { title: "Sora Generations — Airplane Karen", accent: "#C792EA", vimeoId: "1173899666", vimeoHash: "", thumbnail: "🎬", duration: "", thumbnailImg: null },
 ];
 const CONTACTS = [
   { name: "LinkedIn", detail: "/in/victor-ryan-gonzaga", url: "https://www.linkedin.com/in/victor-ryan-gonzaga/", icon: "in" },
@@ -195,11 +222,11 @@ function TimelineItem({ item, index }) {
       }}>{item.role}</div>
       <div style={{
         fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "13px", fontWeight: 400,
-        color: "rgba(255,255,255,0.35)", marginBottom: "12px",
+        color: "rgba(255,255,255,0.6)", marginBottom: "12px",
       }}>{item.company}</div>
       <p style={{
         fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "13.5px", lineHeight: 1.7,
-        color: "rgba(255,255,255,0.4)", fontWeight: 300, maxWidth: "520px", marginBottom: "14px",
+        color: "rgba(255,255,255,0.65)", fontWeight: 300, maxWidth: "520px", marginBottom: "14px",
       }}>{item.description}</p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
         {item.skills.map((skill, j) => (
