@@ -182,7 +182,7 @@ def build():
         "An AI Creative Strategist and growth marketer with a creator-first background and a deep "
         "understanding of what makes audiences stop scrolling. Expert at leveraging AI tools to generate "
         "cost-effective social videos that go viral. Most recently co-created the video marketing brand for "
-        "Inkitt's Ironblood — a revolutionary AI startup in the streaming space — running both "
+        "Inkitt's Ironblood - a revolutionary AI startup in the streaming space - running both "
         "organic social and performance marketing simultaneously. Platform-native across TikTok, Reels, "
         "and Shorts, thinks in hooks, teases the payoff instantly, and restructures narratives for "
         "retention. Based in San Francisco. Autonomous, data-driven, and always looking to learn and evolve."
@@ -192,7 +192,7 @@ def build():
     pdf.main_section("Work Experience")
 
     # Inkitt
-    pdf.main_job_header("Creative Strategist", "Inkitt — Ironblood", "Aug 2026 – Dec 2026")
+    pdf.main_job_header("Creative Strategist", "Inkitt - Ironblood", "Aug 2026 – Dec 2026")
     pdf.main_bullet("Brand Launch",
         "Co-created the video marketing brand for a revolutionary AI startup in the streaming space.")
     pdf.main_bullet("CPM Reduction",
@@ -236,7 +236,7 @@ def build():
 
     # RG14
     pdf.main_job_header("Gaming/Esports Content Creator & Streamer",
-                         "RG14 — TikTok: 9.7K Followers • 1.1M+ Likes", "Nov 2020 – Jun 2024")
+                         "RG14 - TikTok: 9.7K Followers • 1.1M+ Likes", "Nov 2020 – Jun 2024")
     pdf.main_body(
         "Built a following from scratch creating viral short-form Valorant content during COVID. "
         "Developed skills in hook writing, storytelling, editing, and audience growth that now underpin all creative strategy work."
