@@ -7,6 +7,7 @@ import neverDidThisBefore from './assets/Never did this before thumbnail.png';
 import appleUIMG from './assets/thumbnail apple ui motion graphics.png';
 import bayHellaTalent from './assets/THE BAY GOT HELLA TALENT thumbnail.png';
 import healthcareWorker from './assets/healthcare-worker.png';
+import founderCrumbAd from './assets/founder-crumb-ad.png';
 import coupleHusbandVoiceover from './assets/couple-husband-voiceover.png';
 import ironbloodAd1 from './assets/ironblood-ad-1.png';
 import ironbloodAd2 from './assets/ironblood-ad-2.png';
@@ -564,7 +565,7 @@ export default function Portfolio() {
                   videos: [
                     { title: "Healthcare Worker", accent: "#8B5CF6", vimeoId: "1172418121", vimeoHash: "", thumbnail: "🎬", thumbnailImg: healthcareWorker },
                     { title: "Couple Husband Voiceover", accent: "#FFB6C1", vimeoId: "1172428494", vimeoHash: "", thumbnail: "🎬", thumbnailImg: coupleHusbandVoiceover },
-                    { title: "Founder Crumb Ad", accent: "#0C10E3", vimeoId: "1172422431", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
+                    { title: "Founder Crumb Ad", accent: "#0C10E3", vimeoId: "1172422431", vimeoHash: "", thumbnail: "🎬", thumbnailImg: founderCrumbAd },
                     { title: "Founder Deadpan", accent: "#C792EA", vimeoId: "1172421703", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
                     { title: "Most Interesting Woman in The World", accent: "#F472B6", vimeoId: "1172422458", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
                     { title: "Unaware Storytelling Ad", accent: "#8B5CF6", vimeoId: "1173193985", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
