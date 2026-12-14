@@ -583,7 +583,7 @@ export default function Portfolio() {
                   ],
                 },
                 {
-                  role: "Social Media Manager • Videographer • Photographer • Camera Operator • Editor",
+                  role: "Social Media Manager & Producer",
                   company: "North Star Boys — USA Tour",
                   period: "May 2024 — Jul 2024",
                   accent: "#F472B6",
