@@ -467,7 +467,7 @@ export default function Portfolio() {
                   company: "Ordient Entertainment",
                   period: "May 2026 — Aug 2026",
                   accent: "#0C10E3",
-                  description: "Hosted and produced TikTok live streams for a dance group in West Hollywood, managing music selection, pacing, and the full viewer experience from an in-studio setup. A deeply social and people-first role — engaging live chat in real time, interacting with studio guests, and keeping energy high throughout each broadcast. Also consulted on branding and marketing strategy for the group.",
+                  description: "Hosted and produced TikTok live streams for a dance group in West Hollywood, managing music selection, pacing, and the full viewer experience from an in-studio setup. A deeply social and people-first role: engaging live chat in real time, interacting with studio guests, and keeping energy high throughout each broadcast. Also consulted on branding and marketing strategy for the group.",
                   skills: ["Live Production", "Livestreaming", "Event Hosting", "DJ", "Audience Engagement", "On-Camera Presenting"],
                 },
                 {
@@ -475,7 +475,7 @@ export default function Portfolio() {
                   company: "Modern Gents",
                   period: "Sep 2024 — Mar 2026",
                   accent: "#8B5CF6",
-                  description: "Crafting performance-driven video content across paid media, organic social, and website pages. Editing everything from UGC and influencer videos to founder-led, product-focused, storytelling, and AI-generated creatives. Collaborating closely with content creators, designers, and media buyers to shape ideas — using generative AI tools, motion design, trend research, and color grading to deliver polished assets for web and mobile.",
+                  description: "Crafting performance-driven video content across paid media, organic social, and website pages. Editing everything from UGC and influencer videos to founder-led, product-focused, storytelling, and AI-generated creatives. Collaborating closely with content creators, designers, and media buyers to shape ideas using generative AI tools, motion design, trend research, and color grading to deliver polished assets for web and mobile.",
                   skills: ["Premiere Pro", "After Effects", "Paid Social", "Content Strategy", "A/B Testing", "Capcut", "Generative AI", "Storytelling", "Davinci Resolve"],
                 },
                 {
