@@ -402,6 +402,9 @@ export default function Portfolio() {
               onMouseEnter={(e) => { e.target.style.transform = "translateY(-2px)"; e.target.style.boxShadow = "0 8px 30px rgba(12,16,227,0.3)"; }}
               onMouseLeave={(e) => { e.target.style.transform = "translateY(0)"; e.target.style.boxShadow = "none"; }}
             >View Work</button>
+            <a href="/portfolio/resume.pdf" download style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "12px", fontWeight: 500, letterSpacing: "1px", textTransform: "uppercase", padding: "14px 32px", borderRadius: "100px", border: "1px solid rgba(255,255,255,0.08)", background: "transparent", color: "rgba(255,255,255,0.3)", cursor: "not-allowed", transition: "all 0.3s ease", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px", pointerEvents: "none" }}>
+              ↓ Resume
+            </a>
             <button onClick={() => scrollTo("contact")} style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "12px", fontWeight: 500, letterSpacing: "1px", textTransform: "uppercase", padding: "14px 32px", borderRadius: "100px", border: "1px solid rgba(255,255,255,0.12)", background: "transparent", color: "rgba(255,255,255,0.6)", cursor: "pointer", transition: "all 0.3s ease" }}
               onMouseEnter={(e) => { e.target.style.borderColor = "rgba(255,255,255,0.3)"; e.target.style.color = "#fff"; }}
               onMouseLeave={(e) => { e.target.style.borderColor = "rgba(255,255,255,0.12)"; e.target.style.color = "rgba(255,255,255,0.6)"; }}
