@@ -198,7 +198,7 @@ def build():
     pdf.main_bullet("CPM Reduction",
         "Built creatives that significantly reduced ad spend CPM, driving measurable improvements in D0 ROAS and paid subscriber conversion.")
     pdf.main_bullet("Volume (Solo)",
-        "Ran both organic social and performance marketing simultaneously: produced 30–40 ad creatives per week (while briefing and managing a team of 2-3 designers), plus daily organic posts (1 Reel/TikTok + 1 story) - primarily self-produced using AI.")
+        "Ran both organic social and performance marketing simultaneously: produced 30–40 ad creatives per week (while briefing and managing a team of 2-3 designers), plus daily organic posts (1 Reel/TikTok + 1 story), the majority self-produced using AI.")
     pdf.main_bullet("AI Production Pipeline",
         "Automated the creative briefing pipeline with internal AI agents and AI video generation tools to produce and iterate creative at scale.")
     pdf.main_bullet("Hook & Concept Testing",
