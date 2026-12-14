@@ -465,8 +465,8 @@ export default function Portfolio() {
       {/* HERO */}
       <section id="home" className="hero-pad" style={{ minHeight: "100vh", display: "flex", flexDirection: "column", justifyContent: "center", position: "relative", overflow: "hidden" }}>
         {/* headshot */}
-        <div style={{ position: "absolute", top: "50%", right: "6%", transform: "translateY(-50%)", width: "340px", height: "420px", borderRadius: "200px", overflow: "hidden", border: "1px solid rgba(255,182,193,0.25)", boxShadow: "0 0 80px rgba(12,16,227,0.15), 0 0 0 1px rgba(255,182,193,0.1)", animation: "drift 14s ease-in-out 0s infinite", pointerEvents: "none", zIndex: 0 }}>
-          <img src="/portfolio/ryan-headshot.jpg" alt="Ryan Gonzaga" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", filter: "brightness(0.9) contrast(1.05)" }} />
+        <div style={{ position: "absolute", top: "50%", right: "4%", transform: "translateY(-50%)", width: "min(45vw, 520px)", borderRadius: "16px", overflow: "hidden", border: "1px solid rgba(255,182,193,0.25)", boxShadow: "0 0 80px rgba(12,16,227,0.15), 0 0 0 1px rgba(255,182,193,0.1)", animation: "drift 14s ease-in-out 0s infinite", pointerEvents: "none", zIndex: 0 }}>
+          <img src="/portfolio/ryan-headshot.jpg" alt="Ryan Gonzaga" style={{ width: "100%", height: "auto", display: "block", filter: "brightness(0.9) contrast(1.05)" }} />
         </div>
         {[
           { w: 240, h: 240, bg: "rgba(255,182,193,0.07)", border: "rgba(255,182,193,0.1)", bottom: "18%", left: "3%", delay: "3s", radius: "50%" },
@@ -478,7 +478,7 @@ export default function Portfolio() {
           <div style={{ overflow: "hidden", marginBottom: "8px" }}>
             <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "12px", fontWeight: 400, letterSpacing: "3px", textTransform: "uppercase", color: "rgba(255,255,255,0.4)", display: "flex", alignItems: "center", gap: "12px", transform: loaded ? "translateY(0)" : "translateY(100%)", transition: "transform 0.9s cubic-bezier(0.22,1,0.36,1) 0.2s" }}>
               <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#FFB6C1", display: "inline-block", animation: "breathe 3s ease infinite" }} />
-              AI Production · Creative Strategy · Performance Creative · Viral Content · Social-Native
+              AI Creative Strategist
             </div>
           </div>
           <div style={{ overflow: "hidden" }}><h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(56px, 11vw, 130px)", fontWeight: 800, lineHeight: 0.92, letterSpacing: "-2px", color: "#fff", transform: loaded ? "translateY(0)" : "translateY(100%)", transition: "transform 1s cubic-bezier(0.22,1,0.36,1) 0.4s" }}>Ryan</h1></div>
