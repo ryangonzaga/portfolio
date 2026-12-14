@@ -537,6 +537,7 @@ export default function Portfolio() {
                 label: "Inkitt — Ironblood",
                 subtitle: "Performance Creative",
                 accent: "#FFB6C1",
+                persona: "Target persona: US males ages 25-32 into gaming and nerd culture. Data confirmed this was the top-performing segment.",
                 videos: [
                   { title: "Ironblood Ad 1", tag: "AI Generated Hook/Script", accent: "#FFB6C1", vimeoId: "1255061999", vimeoHash: "daad86ab39", thumbnailImg: ironbloodAd1 },
                   { title: "Ironblood Ad 2", tag: "We Grow Your Suit: Episode POV", accent: "#0C10E3", vimeoId: "1255062002", vimeoHash: "148c5cf5b4", thumbnailImg: ironbloodAd2 },
@@ -551,6 +552,7 @@ export default function Portfolio() {
                 label: "Modern Gents",
                 subtitle: "UGC & Paid Social",
                 accent: "#8B5CF6",
+                persona: "Primary buyer: women with disposable income, mid-20s to 60s. Ranging from bulk accessory shoppers to spouses proposing on a budget. My focus was building top-of-funnel brand awareness on top of their established bottom-of-funnel performance.",
                 videos: [
                   { title: "Founder Crumb Ad", tag: "Founder-Led", accent: "#0C10E3", vimeoId: "1172422431", vimeoHash: "", thumbnailImg: founderCrumbAd },
                   { title: "Apple UI — Motion Graphics", tag: "Motion Design", accent: "#F472B6", vimeoId: "1175553459", vimeoHash: "10377d9e31", thumbnailImg: appleUIMG },
@@ -568,6 +570,7 @@ export default function Portfolio() {
                 label: "North Star Boys",
                 subtitle: "Tour Content",
                 accent: "#F472B6",
+                persona: "An established creator fanbase. No audience-building from scratch. I studied K-pop industry tactics and applied them to amplify content within the existing community.",
                 videos: [
                   { title: "NSB CYDIA Tour", tag: "16.6M Views", accent: "#F472B6", vimeoId: "1174981718", vimeoHash: "23ce46f126", thumbnailImg: nsbCydiaTour },
                   { title: "Oliver Moy — The Button", tag: "3.9M Views", accent: "#FFB6C1", instagramId: "C8SkK7cOmkl", thumbnailImg: oliverMoy },
@@ -577,16 +580,18 @@ export default function Portfolio() {
                 label: "RG14",
                 subtitle: "Viral Content",
                 accent: "#5B7EFF",
+                persona: "No formal strategy. Created to express myself and have fun. The content went viral organically and sharpened my instincts for what resonates.",
                 videos: [
                   { title: "Valorant — Stereo Love Edit", tag: "2.9M Views", accent: "#0C10E3", tiktokId: "7150907108328803626", thumbnailImg: valorantEdit },
                   { title: "Captions — Organic Social", tag: "Organic", accent: "#8B5CF6", vimeoId: "1190220650", vimeoHash: "f676b18d10", thumbnailImg: bayHellaTalent },
                 ],
               },
-            ].map(({ label, subtitle, accent, videos }) => (
+            ].map(({ label, subtitle, accent, videos, persona }) => (
               <div key={label} style={{ display: "flex", flexDirection: "column", gap: "12px", alignItems: "center", textAlign: "center" }}>
                 <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "11px", fontWeight: 600, letterSpacing: "1.5px", textTransform: "uppercase", color: `${accent}cc` }}>{label}</div>
                 <div style={{ fontFamily: "'IBM Plex Sans', monospace", fontSize: "11px", color: "rgba(255,255,255,0.35)", letterSpacing: "0.5px", marginTop: "-6px" }}>{subtitle}</div>
                 <InlineCarousel videos={videos} accent={accent} onVideoClick={setActiveVideo} cardWidth="200px" />
+                {persona && <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "10px", color: "rgba(255,255,255,0.4)", lineHeight: "1.5", maxWidth: "180px", marginTop: "4px" }}>{persona}</div>}
               </div>
             ))}
           </div>
