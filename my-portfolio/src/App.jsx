@@ -553,7 +553,7 @@ export default function Portfolio() {
                 label: "Modern Gents",
                 subtitle: "UGC & Paid Social",
                 accent: "#8B5CF6",
-                persona: "Primary buyer: women with disposable income, mid-20s to 60s. Ranging from bulk accessory shoppers to spouses proposing on a budget. My focus was building top-of-funnel brand awareness on top of their established bottom-of-funnel performance.",
+                persona: "Primary buyer: women with disposable income, mid-20s to 60s. Ranging from bulk accessory shoppers to spouses proposing on a budget. I highly impacted top-of-funnel brand awareness, bringing my content and creative expertise to complement their established bottom-of-funnel performance.",
                 videos: [
                   { title: "Founder Crumb Ad", tag: "Founder-Led", accent: "#0C10E3", vimeoId: "1172422431", vimeoHash: "", thumbnailImg: founderCrumbAd },
                   { title: "Apple UI — Motion Graphics", tag: "Motion Design", accent: "#F472B6", vimeoId: "1175553459", vimeoHash: "10377d9e31", thumbnailImg: appleUIMG },
@@ -582,7 +582,7 @@ export default function Portfolio() {
                 label: "RG14",
                 subtitle: "Viral Content",
                 accent: "#5B7EFF",
-                persona: "No formal strategy. Created to express myself and have fun. The content went viral organically and sharpened my instincts for what resonates.",
+                persona: "Grew the account to 10K followers with gaming and streaming content. No formal strategy, just creating to express myself and have fun. It has since evolved into my personal brand account.",
                 videos: [
                   { title: "Valorant — Stereo Love Edit", tag: "2.9M Views", accent: "#0C10E3", tiktokId: "7150907108328803626", thumbnailImg: valorantEdit },
                   { title: "Captions — Organic Social", tag: "Organic", accent: "#8B5CF6", vimeoId: "1190220650", vimeoHash: "f676b18d10", thumbnailImg: bayHellaTalent },
@@ -593,7 +593,7 @@ export default function Portfolio() {
                 <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "11px", fontWeight: 600, letterSpacing: "1.5px", textTransform: "uppercase", color: `${accent}cc` }}>{label}</div>
                 <div style={{ fontFamily: "'IBM Plex Sans', monospace", fontSize: "11px", color: "rgba(255,255,255,0.35)", letterSpacing: "0.5px", marginTop: "-6px" }}>{subtitle}</div>
                 <InlineCarousel videos={videos} accent={accent} onVideoClick={setActiveVideo} cardWidth="200px" />
-                {persona && <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "10px", color: "rgba(255,255,255,0.4)", lineHeight: "1.5", maxWidth: "180px", marginTop: "4px" }}>{persona}</div>}
+                {persona && <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "12px", color: "rgba(255,255,255,0.65)", lineHeight: "1.6", maxWidth: "200px", marginTop: "6px" }}>{persona}</div>}
               </div>
             ))}
           </div>
