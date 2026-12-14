@@ -558,7 +558,7 @@ export default function Portfolio() {
                   role: "Livestream Producer • Emcee • DJ",
                   company: "Ordient Entertainment",
                   period: "May 2026 — Aug 2026",
-                  accent: "#0C10E3",
+                  accent: "#5B7EFF",
                   description: "Hosted and produced TikTok live streams for a dance group in West Hollywood, managing music selection, pacing, and the full viewer experience from an in-studio setup. A deeply social and people-first role: engaging live chat in real time, interacting with studio guests, and keeping energy high throughout each broadcast. Also consulted on branding and marketing strategy for the group.",
                   skills: ["Live Production", "Livestreaming", "Event Hosting", "DJ", "Audience Engagement", "On-Camera Presenting"],
                 },
@@ -606,7 +606,7 @@ export default function Portfolio() {
                   role: "Content Creator & Streamer (Gaming/Esports Niche)",
                   company: "Self-employed — RG14",
                   period: "Nov 2020 — Jun 2024",
-                  accent: "#0C10E3",
+                  accent: "#5B7EFF",
                   description: <>Got my start creating viral short-form content during COVID, posting Valorant clips while pursuing competitive play. Accumulated 1.1M+ likes organically. Building and streaming on <a href="https://www.tiktok.com/@rg14___" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "underline" }}>this account</a> is what led me into video editing and content creation in the gaming, streaming, tech, and esports space.</>,
                   skills: ["Content Creation", "UGC", "Short-Form Video", "Streaming", "Community Building", "Gaming/Esports", "Data Analytics"],
                   videos: [
