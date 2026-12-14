@@ -428,6 +428,7 @@ export default function Portfolio() {
         @keyframes breathe { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.92); } }
         @keyframes drift { 0% { transform: translate(0,0) rotate(0deg); } 25% { transform: translate(15px,-20px) rotate(0.5deg); } 50% { transform: translate(-10px,10px) rotate(-0.5deg); } 75% { transform: translate(20px,5px) rotate(0.3deg); } 100% { transform: translate(0,0) rotate(0deg); } }
         @keyframes lineGrow { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+        @keyframes driftMobile { 0% { transform: translate(0,0) rotate(0deg); } 25% { transform: translate(4px,-6px) rotate(0.3deg); } 50% { transform: translate(-3px,4px) rotate(-0.2deg); } 75% { transform: translate(5px,2px) rotate(0.2deg); } 100% { transform: translate(0,0) rotate(0deg); } }
         ::selection { background: #0C10E3; color: #FFF0F5; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         ::-webkit-scrollbar { width: 4px; }
@@ -440,6 +441,7 @@ export default function Portfolio() {
         .nav-pad { padding: 24px 48px; }
         .hero-pad { padding: 0 48px; }
         .headshot-wrap { width: 280px; }
+        .hero-headshot { position: absolute; top: 50%; right: 4%; transform: translateY(-50%); }
 
         @media (max-width: 768px) {
           .categories-grid { grid-template-columns: 1fr !important; }
@@ -449,6 +451,7 @@ export default function Portfolio() {
           .hero-pad { padding: 0 20px !important; }
           .headshot-wrap { width: 200px !important; }
           .nav-links { gap: 20px !important; }
+          .hero-headshot { top: auto !important; bottom: 6% !important; right: 2% !important; transform: none !important; animation: driftMobile 14s ease-in-out 0s infinite !important; }
           .work-grid { overflow-x: auto; padding-bottom: 12px; -webkit-overflow-scrolling: touch; }
           .timeline-row { display: block !important; }
         }
@@ -473,7 +476,7 @@ export default function Portfolio() {
       {/* HERO */}
       <section id="home" className="hero-pad" style={{ minHeight: "100vh", display: "flex", flexDirection: "column", justifyContent: "center", position: "relative", overflow: "hidden" }}>
         {/* headshot */}
-        <div style={{ position: "absolute", top: "50%", right: "4%", transform: "translateY(-50%)", width: "min(45vw, 520px)", borderRadius: "16px", overflow: "hidden", border: "1px solid rgba(255,182,193,0.25)", boxShadow: "0 0 80px rgba(12,16,227,0.15), 0 0 0 1px rgba(255,182,193,0.1)", animation: "drift 14s ease-in-out 0s infinite", pointerEvents: "none", zIndex: 0 }}>
+        <div className="hero-headshot" style={{ position: "absolute", top: "50%", right: "4%", transform: "translateY(-50%)", width: "min(45vw, 520px)", borderRadius: "16px", overflow: "hidden", border: "1px solid rgba(255,182,193,0.25)", boxShadow: "0 0 80px rgba(12,16,227,0.15), 0 0 0 1px rgba(255,182,193,0.1)", animation: "drift 14s ease-in-out 0s infinite", pointerEvents: "none", zIndex: 0 }}>
           <img src={ryanHeadshot} alt="Ryan Gonzaga" style={{ width: "100%", height: "auto", display: "block", filter: "brightness(0.9) contrast(1.05)" }} />
         </div>
         {[
