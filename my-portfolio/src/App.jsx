@@ -15,6 +15,7 @@ import customerCompilation1 from './assets/customer-compilation-1.png';
 import customerCompilation2 from './assets/customer-compilation-2.png';
 import founderVoiceMemo from './assets/founder-voice-memo.png';
 import ironbloodWebcamReaction from './assets/ironblood-webcam-reaction.png';
+import nsb11mViews from './assets/nsb-1-1m-views.png';
 import ryanHeadshot from './assets/ryan-headshot.jpg';
 import coupleHusbandVoiceover from './assets/couple-husband-voiceover.png';
 import ironbloodAd1 from './assets/ironblood-ad-1.png';
@@ -427,6 +428,7 @@ export default function Portfolio() {
         @keyframes breathe { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.92); } }
         @keyframes drift { 0% { transform: translate(0,0) rotate(0deg); } 25% { transform: translate(15px,-20px) rotate(0.5deg); } 50% { transform: translate(-10px,10px) rotate(-0.5deg); } 75% { transform: translate(20px,5px) rotate(0.3deg); } 100% { transform: translate(0,0) rotate(0deg); } }
         @keyframes lineGrow { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+        @keyframes driftMobile { 0% { transform: translate(0,0) rotate(0deg); } 25% { transform: translate(4px,-6px) rotate(0.3deg); } 50% { transform: translate(-3px,4px) rotate(-0.2deg); } 75% { transform: translate(5px,2px) rotate(0.2deg); } 100% { transform: translate(0,0) rotate(0deg); } }
         ::selection { background: #0C10E3; color: #FFF0F5; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         ::-webkit-scrollbar { width: 4px; }
@@ -439,6 +441,7 @@ export default function Portfolio() {
         .nav-pad { padding: 24px 48px; }
         .hero-pad { padding: 0 48px; }
         .headshot-wrap { width: 280px; }
+        .hero-headshot { position: absolute; top: 50%; right: 4%; transform: translateY(-50%); }
 
         @media (max-width: 768px) {
           .categories-grid { grid-template-columns: 1fr !important; }
@@ -448,6 +451,7 @@ export default function Portfolio() {
           .hero-pad { padding: 0 20px !important; }
           .headshot-wrap { width: 200px !important; }
           .nav-links { gap: 20px !important; }
+          .hero-headshot { top: auto !important; bottom: 6% !important; right: 2% !important; transform: none !important; animation: driftMobile 14s ease-in-out 0s infinite !important; }
           .work-grid { overflow-x: auto; padding-bottom: 12px; -webkit-overflow-scrolling: touch; }
           .timeline-row { display: block !important; }
         }
@@ -472,7 +476,7 @@ export default function Portfolio() {
       {/* HERO */}
       <section id="home" className="hero-pad" style={{ minHeight: "100vh", display: "flex", flexDirection: "column", justifyContent: "center", position: "relative", overflow: "hidden" }}>
         {/* headshot */}
-        <div style={{ position: "absolute", top: "50%", right: "4%", transform: "translateY(-50%)", width: "min(45vw, 520px)", borderRadius: "16px", overflow: "hidden", border: "1px solid rgba(255,182,193,0.25)", boxShadow: "0 0 80px rgba(12,16,227,0.15), 0 0 0 1px rgba(255,182,193,0.1)", animation: "drift 14s ease-in-out 0s infinite", pointerEvents: "none", zIndex: 0 }}>
+        <div className="hero-headshot" style={{ position: "absolute", top: "50%", right: "4%", transform: "translateY(-50%)", width: "min(45vw, 520px)", borderRadius: "16px", overflow: "hidden", border: "1px solid rgba(255,182,193,0.25)", boxShadow: "0 0 80px rgba(12,16,227,0.15), 0 0 0 1px rgba(255,182,193,0.1)", animation: "drift 14s ease-in-out 0s infinite", pointerEvents: "none", zIndex: 0 }}>
           <img src={ryanHeadshot} alt="Ryan Gonzaga" style={{ width: "100%", height: "auto", display: "block", filter: "brightness(0.9) contrast(1.05)" }} />
         </div>
         {[
@@ -539,20 +543,20 @@ export default function Portfolio() {
                 accent: "#FFB6C1",
                 persona: "Target persona: US males ages 25-32 into gaming and nerd culture. Data confirmed this was the top-performing segment.",
                 videos: [
-                  { title: "Ironblood Ad 1", tag: "AI Generated Hook/Script", accent: "#FFB6C1", vimeoId: "1255061999", vimeoHash: "daad86ab39", thumbnailImg: ironbloodAd1 },
-                  { title: "Ironblood Ad 2", tag: "We Grow Your Suit: Episode POV", accent: "#0C10E3", vimeoId: "1255062002", vimeoHash: "148c5cf5b4", thumbnailImg: ironbloodAd2 },
-                  { title: "Ironblood Ad 3", tag: "Hook Test", accent: "#C792EA", vimeoId: "1255061983", vimeoHash: "d6a0423004", thumbnailImg: ironbloodAd3 },
-                  { title: "Ironblood Ad 4", tag: "Origin Story Script", accent: "#F472B6", vimeoId: "1255061988", vimeoHash: "333bbdd746", thumbnailImg: ironbloodAd4 },
-                  { title: "Ironblood Ad 5", tag: "Origin Story Script", accent: "#8B5CF6", vimeoId: "1255061994", vimeoHash: "0d8d830bf0", thumbnailImg: ironbloodAd5 },
-                  { title: "The Parasite Ad", tag: "Hook Test", accent: "#FFB6C1", vimeoId: "1255061966", vimeoHash: "7c61519860", thumbnailImg: inkittParasiteAd },
+                  { title: "Standard Issue Suit Bully Hook", tag: "AI Generated Hook/Script", accent: "#FFB6C1", vimeoId: "1255061999", vimeoHash: "daad86ab39", thumbnailImg: ironbloodAd1 },
                    { title: "AI Webcam Reaction", tag: "AI Creative", accent: "#FFB6C1", vimeoId: "1255061987", vimeoHash: "655ef6d33d", thumbnailImg: ironbloodWebcamReaction },
+                  { title: "Suit Burn", tag: "We Grow Your Suit: Episode POV", accent: "#0C10E3", vimeoId: "1255062002", vimeoHash: "148c5cf5b4", thumbnailImg: ironbloodAd2 },
+                  { title: "Training Arc", tag: "Hook Test", accent: "#C792EA", vimeoId: "1255061983", vimeoHash: "d6a0423004", thumbnailImg: ironbloodAd3 },
+                  { title: "Origin Story", tag: "Origin Story Script", accent: "#F472B6", vimeoId: "1255061988", vimeoHash: "333bbdd746", thumbnailImg: ironbloodAd4 },
+                  { title: "Origin Story", tag: "Origin Story Script", accent: "#8B5CF6", vimeoId: "1255061994", vimeoHash: "0d8d830bf0", thumbnailImg: ironbloodAd5 },
+                  { title: "The Parasite Ad", tag: "Hook Test", accent: "#FFB6C1", vimeoId: "1255061966", vimeoHash: "7c61519860", thumbnailImg: inkittParasiteAd },
                 ],
               },
               {
                 label: "Modern Gents",
                 subtitle: "UGC & Paid Social",
                 accent: "#8B5CF6",
-                persona: "Primary buyer: women with disposable income, mid-20s to 60s. Ranging from bulk accessory shoppers to spouses proposing on a budget. My focus was building top-of-funnel brand awareness on top of their established bottom-of-funnel performance.",
+                persona: "Primary buyer: women with disposable income, mid-20s to 60s. Ranging from bulk accessory shoppers to spouses proposing on a budget. I highly impacted top-of-funnel brand awareness, bringing my content and creative expertise to complement their established bottom-of-funnel performance.",
                 videos: [
                   { title: "Founder Crumb Ad", tag: "Founder-Led", accent: "#0C10E3", vimeoId: "1172422431", vimeoHash: "", thumbnailImg: founderCrumbAd },
                   { title: "Apple UI — Motion Graphics", tag: "Motion Design", accent: "#F472B6", vimeoId: "1175553459", vimeoHash: "10377d9e31", thumbnailImg: appleUIMG },
@@ -574,13 +578,14 @@ export default function Portfolio() {
                 videos: [
                   { title: "NSB CYDIA Tour", tag: "16.6M Views", accent: "#F472B6", vimeoId: "1174981718", vimeoHash: "23ce46f126", thumbnailImg: nsbCydiaTour },
                   { title: "Oliver Moy — The Button", tag: "3.9M Views", accent: "#FFB6C1", instagramId: "C8SkK7cOmkl", thumbnailImg: oliverMoy },
+                  { title: "NSB Live Performance", tag: "1.1M Views", accent: "#F472B6", vimeoId: "1174981695", vimeoHash: "6f0a95c6e5", thumbnailImg: nsb11mViews },
                 ],
               },
               {
                 label: "RG14",
                 subtitle: "Viral Content",
                 accent: "#5B7EFF",
-                persona: "No formal strategy. Created to express myself and have fun. The content went viral organically and sharpened my instincts for what resonates.",
+                persona: "Grew the account to 10K followers with gaming and streaming content. No formal strategy, just creating to express myself and have fun. It has since evolved into my personal brand account.",
                 videos: [
                   { title: "Valorant — Stereo Love Edit", tag: "2.9M Views", accent: "#0C10E3", tiktokId: "7150907108328803626", thumbnailImg: valorantEdit },
                   { title: "Captions — Organic Social", tag: "Organic", accent: "#8B5CF6", vimeoId: "1190220650", vimeoHash: "f676b18d10", thumbnailImg: bayHellaTalent },
@@ -591,7 +596,7 @@ export default function Portfolio() {
                 <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "11px", fontWeight: 600, letterSpacing: "1.5px", textTransform: "uppercase", color: `${accent}cc` }}>{label}</div>
                 <div style={{ fontFamily: "'IBM Plex Sans', monospace", fontSize: "11px", color: "rgba(255,255,255,0.35)", letterSpacing: "0.5px", marginTop: "-6px" }}>{subtitle}</div>
                 <InlineCarousel videos={videos} accent={accent} onVideoClick={setActiveVideo} cardWidth="200px" />
-                {persona && <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "10px", color: "rgba(255,255,255,0.4)", lineHeight: "1.5", maxWidth: "180px", marginTop: "4px" }}>{persona}</div>}
+                {persona && <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "12px", color: "rgba(255,255,255,0.65)", lineHeight: "1.6", maxWidth: "200px", marginTop: "6px" }}>{persona}</div>}
               </div>
             ))}
           </div>
