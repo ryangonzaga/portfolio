@@ -476,16 +476,16 @@ export default function Portfolio() {
         ))}
         <div style={{ position: "relative", zIndex: 1, maxWidth: "100%" }}>
           <div style={{ overflow: "hidden", marginBottom: "8px" }}>
-            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "12px", fontWeight: 400, letterSpacing: "3px", textTransform: "uppercase", color: "rgba(255,255,255,0.4)", display: "flex", alignItems: "center", gap: "12px", transform: loaded ? "translateY(0)" : "translateY(100%)", transition: "transform 0.9s cubic-bezier(0.22,1,0.36,1) 0.2s" }}>
+            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "12px", fontWeight: 400, letterSpacing: "3px", textTransform: "uppercase", color: "#FFB6C1", textShadow: "0 0 12px rgba(255,182,193,0.6)", display: "flex", alignItems: "center", gap: "12px", transform: loaded ? "translateY(0)" : "translateY(100%)", transition: "transform 0.9s cubic-bezier(0.22,1,0.36,1) 0.2s" }}>
               <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#FFB6C1", display: "inline-block", animation: "breathe 3s ease infinite" }} />
               AI Creative Strategist
             </div>
           </div>
-          <div style={{ overflow: "hidden" }}><h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(56px, 11vw, 130px)", fontWeight: 800, lineHeight: 0.92, letterSpacing: "-2px", color: "#fff", transform: loaded ? "translateY(0)" : "translateY(100%)", transition: "transform 1s cubic-bezier(0.22,1,0.36,1) 0.4s" }}>Ryan</h1></div>
-          <div style={{ overflow: "hidden" }}><h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(56px, 11vw, 130px)", fontWeight: 800, lineHeight: 0.92, letterSpacing: "-2px", color: "transparent", WebkitTextStroke: "1.5px rgba(255,255,255,0.2)", transform: loaded ? "translateY(0)" : "translateY(100%)", transition: "transform 1s cubic-bezier(0.22,1,0.36,1) 0.55s" }}>Gonzaga</h1></div>
+          <div style={{ overflow: "hidden" }}><h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(56px, 11vw, 130px)", fontWeight: 800, lineHeight: 0.92, letterSpacing: "-2px", color: "#fff", textShadow: "0 0 40px rgba(12,16,227,0.5), 0 0 80px rgba(12,16,227,0.2)", transform: loaded ? "translateY(0)" : "translateY(100%)", transition: "transform 1s cubic-bezier(0.22,1,0.36,1) 0.4s" }}>Ryan</h1></div>
+          <div style={{ overflow: "hidden" }}><h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(56px, 11vw, 130px)", fontWeight: 800, lineHeight: 0.92, letterSpacing: "-2px", color: "transparent", WebkitTextStroke: "1.5px rgba(255,182,193,0.5)", textShadow: "0 0 30px rgba(255,182,193,0.15)", transform: loaded ? "translateY(0)" : "translateY(100%)", transition: "transform 1s cubic-bezier(0.22,1,0.36,1) 0.55s" }}>Gonzaga</h1></div>
           <div style={{ maxWidth: "880px" }}>
           <div style={{ overflow: "hidden", marginTop: "32px", maxWidth: "440px" }}>
-            <p style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "15px", lineHeight: 1.75, color: "rgba(255,255,255,0.4)", fontWeight: 300, transform: loaded ? "translateY(0)" : "translateY(100%)", transition: "transform 0.9s cubic-bezier(0.22,1,0.36,1) 0.8s" }}>
+            <p style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "16px", lineHeight: 1.75, color: "rgba(255,255,255,0.82)", fontWeight: 400, transform: loaded ? "translateY(0)" : "translateY(100%)", transition: "transform 0.9s cubic-bezier(0.22,1,0.36,1) 0.8s" }}>
             AI Creative Strategist based in San Francisco. I build AI-powered production systems, develop culturally-resonant creative briefs, and drive the full marketing funnel — from paid performance creative to organic viral content. I've generated millions of organic views for brands and my own brand, and at Inkitt my creatives drove D0 ROAS that acquired Ironblood's first 1,000 paid subscribers. An ambitious creator with a nonlinear career: video editor, streamer, social media manager, videographer — that range is the advantage. Currently open to opportunities.
             </p>
           </div>
