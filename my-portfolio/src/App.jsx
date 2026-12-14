@@ -14,6 +14,7 @@ import unawareStorytellingAd from './assets/unaware-storytelling-ad.png';
 import customerCompilation1 from './assets/customer-compilation-1.png';
 import customerCompilation2 from './assets/customer-compilation-2.png';
 import founderVoiceMemo from './assets/founder-voice-memo.png';
+import ryanHeadshot from './assets/ryan-headshot.jpg';
 import coupleHusbandVoiceover from './assets/couple-husband-voiceover.png';
 import ironbloodAd1 from './assets/ironblood-ad-1.png';
 import ironbloodAd2 from './assets/ironblood-ad-2.png';
@@ -472,7 +473,7 @@ export default function Portfolio() {
       <section id="home" className="hero-pad" style={{ minHeight: "100vh", display: "flex", flexDirection: "column", justifyContent: "center", position: "relative", overflow: "hidden" }}>
         {/* headshot */}
         <div style={{ position: "absolute", top: "50%", right: "4%", transform: "translateY(-50%)", width: "min(45vw, 520px)", borderRadius: "16px", overflow: "hidden", border: "1px solid rgba(255,182,193,0.25)", boxShadow: "0 0 80px rgba(12,16,227,0.15), 0 0 0 1px rgba(255,182,193,0.1)", animation: "drift 14s ease-in-out 0s infinite", pointerEvents: "none", zIndex: 0 }}>
-          <img src="/portfolio/ryan-headshot.jpg" alt="Ryan Gonzaga" style={{ width: "100%", height: "auto", display: "block", filter: "brightness(0.9) contrast(1.05)" }} />
+          <img src={ryanHeadshot} alt="Ryan Gonzaga" style={{ width: "100%", height: "auto", display: "block", filter: "brightness(0.9) contrast(1.05)" }} />
         </div>
         {[
           { w: 240, h: 240, bg: "rgba(255,182,193,0.07)", border: "rgba(255,182,193,0.1)", bottom: "18%", left: "3%", delay: "3s", radius: "50%" },
@@ -587,7 +588,7 @@ export default function Portfolio() {
                   period: "May 2024 — Jul 2024",
                   accent: "#F472B6",
                   description: "Produced viral short-form and long-form content for The NorthStarBoys on all social platforms. Captured, edited, collaborated, and delivered fast-turnaround social media content while on The 'CYDIA' North-America Tour 2024.",
-                  skills: ["Run & Gun", "Vertical Video", "On-Location", "Fast Turnaround", "Social Media Management", "Studio Recording", "Camera Operation"],
+                  skills: ["Fast Turnaround", "Social Media Management", "Studio Recording", "Camera Operation"],
                   videos: [
                     { title: "NSB CYDIA Tour", accent: "#F472B6", vimeoId: "1174981718", vimeoHash: "23ce46f126", thumbnail: "", thumbnailImg: nsbCydiaTour },
                     { title: "Oliver Moy — The Button", accent: "#FFB6C1", instagramId: "C8SkK7cOmkl", thumbnail: "", thumbnailImg: oliverMoy },
