@@ -136,7 +136,7 @@ function FeaturedCarousel({ onVideoClick }) {
         </button>
       </div>
       <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "11px", color: "rgba(255,255,255,0.3)", letterSpacing: "2px" }}>
-        0{currentIndex + 1} / 0{videos.length}
+        {String(currentIndex + 1).padStart(2, "0")} / {String(videos.length).padStart(2, "0")}
       </div>
       <div style={{ display: "flex", gap: "8px" }}>
         {videos.map((v, i) => (
