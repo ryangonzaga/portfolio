@@ -558,14 +558,7 @@ export default function Portfolio() {
                     { title: "The Parasite Ad", accent: "#FFB6C1", vimeoId: "1255061966", vimeoHash: "7c61519860", thumbnail: "🎬", thumbnailImg: inkittParasiteAd },
                   ],
                 },
-                {
-                  role: "Livestream Producer • Emcee • DJ",
-                  company: "Ordient Entertainment",
-                  period: "May 2026 — Aug 2026",
-                  accent: "#5B7EFF",
-                  description: "Hosted and produced TikTok live streams for a dance group in West Hollywood, managing music selection, pacing, and the full viewer experience from an in-studio setup. A deeply social and people-first role: engaging live chat in real time, interacting with studio guests, and keeping energy high throughout each broadcast. Also consulted on branding and marketing strategy for the group.",
-                  skills: ["Live Production", "Livestreaming", "Event Hosting", "DJ", "Audience Engagement", "On-Camera Presenting"],
-                },
+
                 {
                   role: "Video Editor",
                   company: "Modern Gents",
