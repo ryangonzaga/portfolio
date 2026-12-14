@@ -450,6 +450,7 @@ export default function Portfolio() {
           .hero-pad { padding: 0 20px !important; }
           .headshot-wrap { width: 200px !important; }
           .nav-links { gap: 20px !important; }
+          .work-grid { overflow-x: auto; padding-bottom: 12px; -webkit-overflow-scrolling: touch; }
           .timeline-row { display: block !important; }
           .timeline-carousel { float: right; margin-left: 14px; margin-bottom: 10px; }
           .timeline-row::after { content: ""; display: table; clear: both; }
@@ -523,6 +524,74 @@ export default function Portfolio() {
 
       {/* MARQUEE */}
 
+
+      {/* SELECTED WORK */}
+      <section id="work" className="section-pad" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+        <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
+          <RevealBlock>
+            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "10px", fontWeight: 500, letterSpacing: "3px", textTransform: "uppercase", color: "#FFB6C1", marginBottom: "16px", opacity: 0.8 }}>Selected Work</div>
+          </RevealBlock>
+          <RevealBlock delay={0.1} style={{ marginBottom: "48px" }}>
+            <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 800, letterSpacing: "-0.5px", lineHeight: 1.05 }}>
+              Work<span style={{ color: "rgba(255,255,255,0.2)" }}> Reel</span>
+            </h2>
+          </RevealBlock>
+          <div className="work-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "20px", alignItems: "start" }}>
+            {[
+              {
+                label: "Inkitt — Ironblood",
+                accent: "#FFB6C1",
+                videos: [
+                  { title: "Ironblood Ad 1", accent: "#FFB6C1", vimeoId: "1255061999", vimeoHash: "daad86ab39", thumbnailImg: ironbloodAd1 },
+                  { title: "Ironblood Ad 2", accent: "#0C10E3", vimeoId: "1255062002", vimeoHash: "148c5cf5b4", thumbnailImg: ironbloodAd2 },
+                  { title: "Ironblood Ad 3", accent: "#C792EA", vimeoId: "1255061983", vimeoHash: "d6a0423004", thumbnailImg: ironbloodAd3 },
+                  { title: "Ironblood Ad 4", accent: "#F472B6", vimeoId: "1255061988", vimeoHash: "333bbdd746", thumbnailImg: ironbloodAd4 },
+                  { title: "Ironblood Ad 5", accent: "#8B5CF6", vimeoId: "1255061994", vimeoHash: "0d8d830bf0", thumbnailImg: ironbloodAd5 },
+                  { title: "The Parasite Ad", accent: "#FFB6C1", vimeoId: "1255061966", vimeoHash: "7c61519860", thumbnailImg: inkittParasiteAd },
+                ],
+              },
+              {
+                label: "Modern Gents",
+                accent: "#8B5CF6",
+                videos: [
+                  { title: "Founder Crumb Ad", accent: "#0C10E3", vimeoId: "1172422431", vimeoHash: "", thumbnailImg: founderCrumbAd },
+                  { title: "Apple UI — Motion Graphics", accent: "#F472B6", vimeoId: "1175553459", vimeoHash: "10377d9e31", thumbnailImg: appleUIMG },
+                  { title: "Unaware Storytelling Ad", accent: "#8B5CF6", vimeoId: "1173193985", vimeoHash: "", thumbnailImg: unawareStorytellingAd },
+                  { title: "Healthcare Worker", accent: "#8B5CF6", vimeoId: "1172418121", vimeoHash: "", thumbnailImg: healthcareWorker },
+                  { title: "Couple Husband Voiceover", accent: "#FFB6C1", vimeoId: "1172428494", vimeoHash: "", thumbnailImg: coupleHusbandVoiceover },
+                  { title: "Founder Deadpan", accent: "#C792EA", vimeoId: "1172421703", vimeoHash: "", thumbnailImg: founderDeadpan },
+                  { title: "Most Interesting Woman in The World", accent: "#F472B6", vimeoId: "1172422458", vimeoHash: "", thumbnailImg: mostInterestingWoman },
+                  { title: "Customer Compilation Persona 1", accent: "#E8FF47", vimeoId: "1173905413", vimeoHash: "", thumbnailImg: customerCompilation1 },
+                  { title: "Customer Compilation Persona 2", accent: "#FFB6C1", vimeoId: "1173907295", vimeoHash: "", thumbnailImg: customerCompilation2 },
+                  { title: "Founder Voice Memo", accent: "#0C10E3", vimeoId: "1172421662", vimeoHash: "", thumbnailImg: founderVoiceMemo },
+                ],
+              },
+              {
+                label: "North Star Boys",
+                accent: "#F472B6",
+                videos: [
+                  { title: "NSB CYDIA Tour", accent: "#F472B6", vimeoId: "1174981718", vimeoHash: "23ce46f126", thumbnailImg: nsbCydiaTour },
+                  { title: "Oliver Moy — The Button", accent: "#FFB6C1", instagramId: "C8SkK7cOmkl", thumbnailImg: oliverMoy },
+                ],
+              },
+              {
+                label: "RG14",
+                accent: "#5B7EFF",
+                videos: [
+                  { title: "Valorant — Stereo Love Edit", accent: "#0C10E3", tiktokId: "7150907108328803626", thumbnailImg: valorantEdit },
+                  { title: "Captions — Organic Social", accent: "#8B5CF6", vimeoId: "1190220650", vimeoHash: "f676b18d10", thumbnailImg: bayHellaTalent },
+                ],
+              },
+            ].map(({ label, accent, videos }) => (
+              <div key={label} style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "9px", fontWeight: 500, letterSpacing: "1.5px", textTransform: "uppercase", color: `${accent}bb` }}>{label}</div>
+                <InlineCarousel videos={videos} accent={accent} onVideoClick={setActiveVideo} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ABOUT */}
       <section id="about" className="section-pad" style={{ borderTop: "1px solid rgba(255,255,255,0.08)", paddingTop: "80px" }}>
         <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
@@ -560,6 +629,14 @@ export default function Portfolio() {
                 },
 
                 {
+                  role: "Livestream Producer • Emcee • DJ",
+                  company: "Ordient Entertainment",
+                  period: "May 2026 — Aug 2026",
+                  accent: "#5B7EFF",
+                  description: "Hosted and produced TikTok live streams for a dance group in West Hollywood, managing music selection, pacing, and the full viewer experience from an in-studio setup. A deeply social and people-first role: engaging live chat in real time, interacting with studio guests, and keeping energy high throughout each broadcast. Also consulted on branding and marketing strategy for the group.",
+                  skills: ["Live Production", "Livestreaming", "Event Hosting", "DJ", "Audience Engagement", "On-Camera Presenting"],
+                },
+                {
                   role: "Video Editor",
                   company: "Modern Gents",
                   period: "Sep 2024 — Mar 2026",
@@ -585,7 +662,7 @@ export default function Portfolio() {
                   period: "May 2024 — Jul 2024",
                   accent: "#F472B6",
                   description: "Produced viral short-form and long-form content for The NorthStarBoys on all social platforms. Captured, edited, collaborated, and delivered fast-turnaround social media content while on The 'CYDIA' North-America Tour 2024.",
-                  skills: ["Fast Turnaround", "Social Media Management", "Studio Recording", "Camera Operation"],
+                  skills: ["Fast Turnaround", "Social Media Management", "Studio Recording", "Camera Operation", "Copywriting"],
                   videos: [
                     { title: "NSB CYDIA Tour", accent: "#F472B6", vimeoId: "1174981718", vimeoHash: "23ce46f126", thumbnail: "", thumbnailImg: nsbCydiaTour },
                     { title: "Oliver Moy — The Button", accent: "#FFB6C1", instagramId: "C8SkK7cOmkl", thumbnail: "", thumbnailImg: oliverMoy },
