@@ -483,7 +483,7 @@ export default function Portfolio() {
           <div style={{ maxWidth: "880px" }}>
           <div style={{ overflow: "hidden", marginTop: "32px", maxWidth: "440px" }}>
             <p style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "15px", lineHeight: 1.75, color: "rgba(255,255,255,0.4)", fontWeight: 300, transform: loaded ? "translateY(0)" : "translateY(100%)", transition: "transform 0.9s cubic-bezier(0.22,1,0.36,1) 0.8s" }}>
-            AI Creative Strategist based in Los Angeles. I build AI-powered production systems, develop culturally-resonant creative briefs, and drive the full marketing funnel — from paid performance creative to organic viral content (16.6M+ organic views). An ambitious creator with a nonlinear career: streamer, editor, social manager, creative consultant — that range is the advantage. Currently open to opportunities.
+            AI Creative Strategist based in Los Angeles. I build AI-powered production systems, develop culturally-resonant creative briefs, and drive the full marketing funnel — from paid performance creative to organic viral content. I've generated millions of organic views for brands and my own brand, and at Inkitt my creatives drove D0 ROAS that acquired Ironblood's first 1,000 paid subscribers. An ambitious creator with a nonlinear career: streamer, editor, social manager, creative consultant — that range is the advantage. Currently open to opportunities.
             </p>
           </div>
           <div style={{ marginTop: "40px", display: "flex", gap: "16px", alignItems: "center", opacity: loaded ? 1 : 0, transform: loaded ? "translateY(0)" : "translateY(20px)", transition: "all 0.8s ease 1.1s" }}>
