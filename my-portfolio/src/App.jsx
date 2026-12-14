@@ -197,7 +197,7 @@ function ContactLink({ contact, index }) {
   );
 }
 
-function InlineCarousel({ videos, accent, onVideoClick }) {
+function InlineCarousel({ videos, accent, onVideoClick, cardWidth = "160px" }) {
   const [idx, setIdx] = useState(0);
   const touchStartX = useRef(null);
   const video = videos[idx];
@@ -219,9 +219,12 @@ function InlineCarousel({ videos, accent, onVideoClick }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "10px" }}
       onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-      <div style={{ width: "160px" }}>
+      <div style={{ width: cardWidth }}>
         <VideoCard video={video} accent={accent} index={idx} onClick={onVideoClick} />
       </div>
+      {video.tag && (
+        <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "9px", fontWeight: 500, letterSpacing: "0.8px", padding: "3px 10px", borderRadius: "100px", border: `1px solid ${accent}30`, color: `${accent}cc`, background: `${accent}0a`, textTransform: "uppercase" }}>{video.tag}</div>
+      )}
       <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
         <button onClick={prev} style={btnStyle(idx > 0)}>
           <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M6.5 2L3.5 5L6.5 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
@@ -248,7 +251,6 @@ function InlineCarousel({ videos, accent, onVideoClick }) {
 
 function TimelineItem({ item, index, onVideoClick }) {
   const [ref, visible] = useInView(0.1);
-  const hasVideos = item.videos && item.videos.length > 0;
   return (
     <div ref={ref} style={{
       position: "relative", marginBottom: "56px",
@@ -265,12 +267,7 @@ function TimelineItem({ item, index, onVideoClick }) {
         transition: "box-shadow 0.6s ease",
       }} />
       <div className="timeline-row" style={{ display: "flex", gap: "32px", alignItems: "flex-start" }}>
-        {hasVideos && (
-          <div className="timeline-carousel" style={{ flexShrink: 0, order: 2 }}>
-            <InlineCarousel videos={item.videos} accent={item.accent} onVideoClick={onVideoClick} />
-          </div>
-        )}
-        <div style={{ flex: "1 1 0", minWidth: 0, order: 1 }}>
+        <div style={{ flex: "1 1 0", minWidth: 0 }}>
           <div style={{
             fontFamily: "'IBM Plex Mono', monospace", fontSize: "11px", fontWeight: 400,
             color: item.accent, letterSpacing: "1px", marginBottom: "6px", opacity: 0.85,
@@ -452,9 +449,6 @@ export default function Portfolio() {
           .nav-links { gap: 20px !important; }
           .work-grid { overflow-x: auto; padding-bottom: 12px; -webkit-overflow-scrolling: touch; }
           .timeline-row { display: block !important; }
-          .timeline-carousel { float: right; margin-left: 14px; margin-bottom: 10px; }
-          .timeline-row::after { content: ""; display: table; clear: both; }
-          .timeline-carousel-inner { width: 160px; }
         }
       `}</style>
 
@@ -540,52 +534,57 @@ export default function Portfolio() {
             {[
               {
                 label: "Inkitt — Ironblood",
+                subtitle: "Performance Creative",
                 accent: "#FFB6C1",
                 videos: [
-                  { title: "Ironblood Ad 1", accent: "#FFB6C1", vimeoId: "1255061999", vimeoHash: "daad86ab39", thumbnailImg: ironbloodAd1 },
-                  { title: "Ironblood Ad 2", accent: "#0C10E3", vimeoId: "1255062002", vimeoHash: "148c5cf5b4", thumbnailImg: ironbloodAd2 },
-                  { title: "Ironblood Ad 3", accent: "#C792EA", vimeoId: "1255061983", vimeoHash: "d6a0423004", thumbnailImg: ironbloodAd3 },
-                  { title: "Ironblood Ad 4", accent: "#F472B6", vimeoId: "1255061988", vimeoHash: "333bbdd746", thumbnailImg: ironbloodAd4 },
-                  { title: "Ironblood Ad 5", accent: "#8B5CF6", vimeoId: "1255061994", vimeoHash: "0d8d830bf0", thumbnailImg: ironbloodAd5 },
-                  { title: "The Parasite Ad", accent: "#FFB6C1", vimeoId: "1255061966", vimeoHash: "7c61519860", thumbnailImg: inkittParasiteAd },
+                  { title: "Ironblood Ad 1", tag: "Paid Ad", accent: "#FFB6C1", vimeoId: "1255061999", vimeoHash: "daad86ab39", thumbnailImg: ironbloodAd1 },
+                  { title: "Ironblood Ad 2", tag: "Conversion", accent: "#0C10E3", vimeoId: "1255062002", vimeoHash: "148c5cf5b4", thumbnailImg: ironbloodAd2 },
+                  { title: "Ironblood Ad 3", tag: "D0 ROAS", accent: "#C792EA", vimeoId: "1255061983", vimeoHash: "d6a0423004", thumbnailImg: ironbloodAd3 },
+                  { title: "Ironblood Ad 4", tag: "Paid Ad", accent: "#F472B6", vimeoId: "1255061988", vimeoHash: "333bbdd746", thumbnailImg: ironbloodAd4 },
+                  { title: "Ironblood Ad 5", tag: "Paid Ad", accent: "#8B5CF6", vimeoId: "1255061994", vimeoHash: "0d8d830bf0", thumbnailImg: ironbloodAd5 },
+                  { title: "The Parasite Ad", tag: "Hook Test", accent: "#FFB6C1", vimeoId: "1255061966", vimeoHash: "7c61519860", thumbnailImg: inkittParasiteAd },
                 ],
               },
               {
                 label: "Modern Gents",
+                subtitle: "UGC & Paid Social",
                 accent: "#8B5CF6",
                 videos: [
-                  { title: "Founder Crumb Ad", accent: "#0C10E3", vimeoId: "1172422431", vimeoHash: "", thumbnailImg: founderCrumbAd },
-                  { title: "Apple UI — Motion Graphics", accent: "#F472B6", vimeoId: "1175553459", vimeoHash: "10377d9e31", thumbnailImg: appleUIMG },
-                  { title: "Unaware Storytelling Ad", accent: "#8B5CF6", vimeoId: "1173193985", vimeoHash: "", thumbnailImg: unawareStorytellingAd },
-                  { title: "Healthcare Worker", accent: "#8B5CF6", vimeoId: "1172418121", vimeoHash: "", thumbnailImg: healthcareWorker },
-                  { title: "Couple Husband Voiceover", accent: "#FFB6C1", vimeoId: "1172428494", vimeoHash: "", thumbnailImg: coupleHusbandVoiceover },
-                  { title: "Founder Deadpan", accent: "#C792EA", vimeoId: "1172421703", vimeoHash: "", thumbnailImg: founderDeadpan },
-                  { title: "Most Interesting Woman in The World", accent: "#F472B6", vimeoId: "1172422458", vimeoHash: "", thumbnailImg: mostInterestingWoman },
-                  { title: "Customer Compilation Persona 1", accent: "#E8FF47", vimeoId: "1173905413", vimeoHash: "", thumbnailImg: customerCompilation1 },
-                  { title: "Customer Compilation Persona 2", accent: "#FFB6C1", vimeoId: "1173907295", vimeoHash: "", thumbnailImg: customerCompilation2 },
-                  { title: "Founder Voice Memo", accent: "#0C10E3", vimeoId: "1172421662", vimeoHash: "", thumbnailImg: founderVoiceMemo },
+                  { title: "Founder Crumb Ad", tag: "Founder-Led", accent: "#0C10E3", vimeoId: "1172422431", vimeoHash: "", thumbnailImg: founderCrumbAd },
+                  { title: "Apple UI — Motion Graphics", tag: "Motion Design", accent: "#F472B6", vimeoId: "1175553459", vimeoHash: "10377d9e31", thumbnailImg: appleUIMG },
+                  { title: "Unaware Storytelling Ad", tag: "Storytelling", accent: "#8B5CF6", vimeoId: "1173193985", vimeoHash: "", thumbnailImg: unawareStorytellingAd },
+                  { title: "Healthcare Worker", tag: "UGC", accent: "#8B5CF6", vimeoId: "1172418121", vimeoHash: "", thumbnailImg: healthcareWorker },
+                  { title: "Couple Husband Voiceover", tag: "UGC", accent: "#FFB6C1", vimeoId: "1172428494", vimeoHash: "", thumbnailImg: coupleHusbandVoiceover },
+                  { title: "Founder Deadpan", tag: "Founder-Led", accent: "#C792EA", vimeoId: "1172421703", vimeoHash: "", thumbnailImg: founderDeadpan },
+                  { title: "Most Interesting Woman in The World", tag: "Concept Ad", accent: "#F472B6", vimeoId: "1172422458", vimeoHash: "", thumbnailImg: mostInterestingWoman },
+                  { title: "Customer Compilation Persona 1", tag: "Social Proof", accent: "#E8FF47", vimeoId: "1173905413", vimeoHash: "", thumbnailImg: customerCompilation1 },
+                  { title: "Customer Compilation Persona 2", tag: "Social Proof", accent: "#FFB6C1", vimeoId: "1173907295", vimeoHash: "", thumbnailImg: customerCompilation2 },
+                  { title: "Founder Voice Memo", tag: "Voiceover", accent: "#0C10E3", vimeoId: "1172421662", vimeoHash: "", thumbnailImg: founderVoiceMemo },
                 ],
               },
               {
                 label: "North Star Boys",
+                subtitle: "Tour Content",
                 accent: "#F472B6",
                 videos: [
-                  { title: "NSB CYDIA Tour", accent: "#F472B6", vimeoId: "1174981718", vimeoHash: "23ce46f126", thumbnailImg: nsbCydiaTour },
-                  { title: "Oliver Moy — The Button", accent: "#FFB6C1", instagramId: "C8SkK7cOmkl", thumbnailImg: oliverMoy },
+                  { title: "NSB CYDIA Tour", tag: "16.6M Views", accent: "#F472B6", vimeoId: "1174981718", vimeoHash: "23ce46f126", thumbnailImg: nsbCydiaTour },
+                  { title: "Oliver Moy — The Button", tag: "3.9M Views", accent: "#FFB6C1", instagramId: "C8SkK7cOmkl", thumbnailImg: oliverMoy },
                 ],
               },
               {
                 label: "RG14",
+                subtitle: "Viral Content",
                 accent: "#5B7EFF",
                 videos: [
-                  { title: "Valorant — Stereo Love Edit", accent: "#0C10E3", tiktokId: "7150907108328803626", thumbnailImg: valorantEdit },
-                  { title: "Captions — Organic Social", accent: "#8B5CF6", vimeoId: "1190220650", vimeoHash: "f676b18d10", thumbnailImg: bayHellaTalent },
+                  { title: "Valorant — Stereo Love Edit", tag: "2.9M Views", accent: "#0C10E3", tiktokId: "7150907108328803626", thumbnailImg: valorantEdit },
+                  { title: "Captions — Organic Social", tag: "Organic", accent: "#8B5CF6", vimeoId: "1190220650", vimeoHash: "f676b18d10", thumbnailImg: bayHellaTalent },
                 ],
               },
-            ].map(({ label, accent, videos }) => (
-              <div key={label} style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "9px", fontWeight: 500, letterSpacing: "1.5px", textTransform: "uppercase", color: `${accent}bb` }}>{label}</div>
-                <InlineCarousel videos={videos} accent={accent} onVideoClick={setActiveVideo} />
+            ].map(({ label, subtitle, accent, videos }) => (
+              <div key={label} style={{ display: "flex", flexDirection: "column", gap: "12px", alignItems: "center", textAlign: "center" }}>
+                <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "11px", fontWeight: 600, letterSpacing: "1.5px", textTransform: "uppercase", color: `${accent}cc` }}>{label}</div>
+                <div style={{ fontFamily: "'IBM Plex Sans', monospace", fontSize: "11px", color: "rgba(255,255,255,0.35)", letterSpacing: "0.5px", marginTop: "-6px" }}>{subtitle}</div>
+                <InlineCarousel videos={videos} accent={accent} onVideoClick={setActiveVideo} cardWidth="200px" />
               </div>
             ))}
           </div>
@@ -618,14 +617,6 @@ export default function Portfolio() {
                   accent: "#FFB6C1",
                   description: "Developed performance creative for Inkitt's Ironblood streaming platform with a sharp focus on D0 ROAS and paid subscriber conversion. Analyzed ad data daily, collaborated closely with UA managers and fellow creative strategists, and stayed ahead of competitors in the microdrama space. Automated the creative briefing pipeline using the company's internal software tools, internal AI agents, and AI video generation tools to produce and iterate creatives at scale. Through continuous data analysis we identified winning formats and hooks that drove ROAS and CTR, helped grow the platform to its first 1,000 paying subscribers, and were actively working to solve for CPM before I was laid off.",
                   skills: ["Creative Strategy", "Generative AI", "Paid Social", "Content Strategy", "Advertising", "Campaign Development", "AI Tools", "Agentic Workflows"],
-                  videos: [
-                    { title: "Ironblood Ad 1", accent: "#FFB6C1", vimeoId: "1255061999", vimeoHash: "daad86ab39", thumbnail: "🎬", thumbnailImg: ironbloodAd1 },
-                    { title: "Ironblood Ad 2", accent: "#0C10E3", vimeoId: "1255062002", vimeoHash: "148c5cf5b4", thumbnail: "🎬", thumbnailImg: ironbloodAd2 },
-                    { title: "Ironblood Ad 3", accent: "#C792EA", vimeoId: "1255061983", vimeoHash: "d6a0423004", thumbnail: "🎬", thumbnailImg: ironbloodAd3 },
-                    { title: "Ironblood Ad 4", accent: "#F472B6", vimeoId: "1255061988", vimeoHash: "333bbdd746", thumbnail: "🎬", thumbnailImg: ironbloodAd4 },
-                    { title: "Ironblood Ad 5", accent: "#8B5CF6", vimeoId: "1255061994", vimeoHash: "0d8d830bf0", thumbnail: "🎬", thumbnailImg: ironbloodAd5 },
-                    { title: "The Parasite Ad", accent: "#FFB6C1", vimeoId: "1255061966", vimeoHash: "7c61519860", thumbnail: "🎬", thumbnailImg: inkittParasiteAd },
-                  ],
                 },
 
                 {
@@ -643,18 +634,6 @@ export default function Portfolio() {
                   accent: "#8B5CF6",
                   description: "Crafting performance-driven video content across paid media, organic social, and website pages. Editing everything from UGC and influencer videos to founder-led, product-focused, storytelling, and AI-generated creatives. Collaborating closely with content creators, designers, and media buyers to shape ideas using generative AI tools, motion design, trend research, and color grading to deliver polished assets for web and mobile.",
                   skills: ["Premiere Pro", "After Effects", "Paid Social", "Content Strategy", "A/B Testing", "Capcut", "Generative AI", "Storytelling", "Davinci Resolve"],
-                  videos: [
-                    { title: "Founder Crumb Ad", accent: "#0C10E3", vimeoId: "1172422431", vimeoHash: "", thumbnail: "🎬", thumbnailImg: founderCrumbAd },
-                    { title: "Apple UI — Motion Graphics", accent: "#F472B6", vimeoId: "1175553459", vimeoHash: "10377d9e31", thumbnail: "", thumbnailImg: appleUIMG },
-                    { title: "Unaware Storytelling Ad", accent: "#8B5CF6", vimeoId: "1173193985", vimeoHash: "", thumbnail: "🎬", thumbnailImg: unawareStorytellingAd },
-                    { title: "Healthcare Worker", accent: "#8B5CF6", vimeoId: "1172418121", vimeoHash: "", thumbnail: "🎬", thumbnailImg: healthcareWorker },
-                    { title: "Couple Husband Voiceover", accent: "#FFB6C1", vimeoId: "1172428494", vimeoHash: "", thumbnail: "🎬", thumbnailImg: coupleHusbandVoiceover },
-                    { title: "Founder Deadpan", accent: "#C792EA", vimeoId: "1172421703", vimeoHash: "", thumbnail: "🎬", thumbnailImg: founderDeadpan },
-                    { title: "Most Interesting Woman in The World", accent: "#F472B6", vimeoId: "1172422458", vimeoHash: "", thumbnail: "🎬", thumbnailImg: mostInterestingWoman },
-                    { title: "Customer Compilation Persona 1", accent: "#E8FF47", vimeoId: "1173905413", vimeoHash: "", thumbnail: "🎬", thumbnailImg: customerCompilation1 },
-                    { title: "Customer Compilation Persona 2", accent: "#FFB6C1", vimeoId: "1173907295", vimeoHash: "", thumbnail: "🎬", thumbnailImg: customerCompilation2 },
-                    { title: "Founder Voice Memo", accent: "#0C10E3", vimeoId: "1172421662", vimeoHash: "", thumbnail: "🎬", thumbnailImg: founderVoiceMemo },
-                  ],
                 },
                 {
                   role: "Social Media Manager & Producer",
@@ -663,10 +642,6 @@ export default function Portfolio() {
                   accent: "#F472B6",
                   description: "Produced viral short-form and long-form content for The NorthStarBoys on all social platforms. Captured, edited, collaborated, and delivered fast-turnaround social media content while on The 'CYDIA' North-America Tour 2024.",
                   skills: ["Fast Turnaround", "Social Media Management", "Studio Recording", "Camera Operation", "Copywriting"],
-                  videos: [
-                    { title: "NSB CYDIA Tour", accent: "#F472B6", vimeoId: "1174981718", vimeoHash: "23ce46f126", thumbnail: "", thumbnailImg: nsbCydiaTour },
-                    { title: "Oliver Moy — The Button", accent: "#FFB6C1", instagramId: "C8SkK7cOmkl", thumbnail: "", thumbnailImg: oliverMoy },
-                  ],
                 },
                 {
                   role: "Growth Operator",
@@ -683,10 +658,6 @@ export default function Portfolio() {
                   accent: "#5B7EFF",
                   description: <>Got my start creating viral short-form content during COVID, posting Valorant clips while pursuing competitive play. Accumulated 1.1M+ likes organically. Building and streaming on <a href="https://www.tiktok.com/@rg14___" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "underline" }}>this account</a> is what led me into video editing and content creation in the gaming, streaming, tech, and esports space.</>,
                   skills: ["Content Creation", "UGC", "Short-Form Video", "Streaming", "Community Building", "Gaming/Esports", "Data Analytics"],
-                  videos: [
-                    { title: "Valorant — Stereo Love Edit", accent: "#0C10E3", tiktokId: "7150907108328803626", thumbnail: "", thumbnailImg: valorantEdit },
-                    { title: "Captions — Organic Social", accent: "#8B5CF6", vimeoId: "1190220650", vimeoHash: "f676b18d10", thumbnail: "", thumbnailImg: bayHellaTalent },
-                  ],
                 },
                 {
                   role: "Informatics Consultant & Patient Liaison",
