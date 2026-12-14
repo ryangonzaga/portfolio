@@ -14,6 +14,7 @@ import unawareStorytellingAd from './assets/unaware-storytelling-ad.png';
 import customerCompilation1 from './assets/customer-compilation-1.png';
 import customerCompilation2 from './assets/customer-compilation-2.png';
 import founderVoiceMemo from './assets/founder-voice-memo.png';
+import ryanHeadshot from './assets/ryan-headshot.jpg';
 import coupleHusbandVoiceover from './assets/couple-husband-voiceover.png';
 import ironbloodAd1 from './assets/ironblood-ad-1.png';
 import ironbloodAd2 from './assets/ironblood-ad-2.png';
@@ -263,8 +264,13 @@ function TimelineItem({ item, index, onVideoClick }) {
         boxShadow: visible ? `0 0 12px ${item.accent}40` : "none",
         transition: "box-shadow 0.6s ease",
       }} />
-      <div style={{ display: "flex", gap: "32px", alignItems: "flex-start" }}>
-        <div style={{ flex: "1 1 0", minWidth: 0 }}>
+      <div className="timeline-row" style={{ display: "flex", gap: "32px", alignItems: "flex-start" }}>
+        {hasVideos && (
+          <div className="timeline-carousel" style={{ flexShrink: 0, order: 2 }}>
+            <InlineCarousel videos={item.videos} accent={item.accent} onVideoClick={onVideoClick} />
+          </div>
+        )}
+        <div style={{ flex: "1 1 0", minWidth: 0, order: 1 }}>
           <div style={{
             fontFamily: "'IBM Plex Mono', monospace", fontSize: "11px", fontWeight: 400,
             color: item.accent, letterSpacing: "1px", marginBottom: "6px", opacity: 0.85,
@@ -292,11 +298,6 @@ function TimelineItem({ item, index, onVideoClick }) {
             ))}
           </div>
         </div>
-        {hasVideos && (
-          <div style={{ flexShrink: 0 }}>
-            <InlineCarousel videos={item.videos} accent={item.accent} onVideoClick={onVideoClick} />
-          </div>
-        )}
       </div>
     </div>
   );
@@ -449,6 +450,10 @@ export default function Portfolio() {
           .hero-pad { padding: 0 20px !important; }
           .headshot-wrap { width: 200px !important; }
           .nav-links { gap: 20px !important; }
+          .timeline-row { display: block !important; }
+          .timeline-carousel { float: right; margin-left: 14px; margin-bottom: 10px; }
+          .timeline-row::after { content: ""; display: table; clear: both; }
+          .timeline-carousel-inner { width: 160px; }
         }
       `}</style>
 
@@ -459,9 +464,9 @@ export default function Portfolio() {
       <nav className="nav-pad" style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, display: "flex", justifyContent: "space-between", alignItems: "center", background: "linear-gradient(to bottom, rgba(13,10,31,0.92) 60%, transparent)", backdropFilter: "blur(12px)", transform: loaded ? "translateY(0)" : "translateY(-100%)", transition: "transform 0.9s cubic-bezier(0.22,1,0.36,1)" }}>
         <div style={{ fontFamily: "'Syne', sans-serif", fontSize: "18px", fontWeight: 700, letterSpacing: "0.5px", cursor: "pointer", color: "#fff" }} onClick={() => scrollTo("home")}>ryan<span style={{ color: "#FFB6C1" }}>.</span></div>
         <div className="nav-links" style={{ display: "flex", gap: "36px", alignItems: "center" }}>
-          {["about", "contact"].map((s) => (
+          {[["home","home"],["about","experience"],["contact","contact"]].map(([s, label]) => (
             <button key={s} onClick={() => scrollTo(s)} style={{ background: "none", border: "none", color: activeSection === s ? "#FFB6C1" : "rgba(255,255,255,0.4)", fontFamily: "'IBM Plex Mono', monospace", fontSize: "11px", fontWeight: 400, letterSpacing: "1.5px", textTransform: "uppercase", cursor: "pointer", transition: "color 0.3s ease", padding: "4px 0", position: "relative" }}>
-              {s}
+              {label}
               {activeSection === s && <span style={{ position: "absolute", bottom: "-2px", left: 0, right: 0, height: "1px", background: "#FFB6C1", animation: "lineGrow 0.4s ease forwards", transformOrigin: "left" }} />}
             </button>
           ))}
@@ -472,7 +477,7 @@ export default function Portfolio() {
       <section id="home" className="hero-pad" style={{ minHeight: "100vh", display: "flex", flexDirection: "column", justifyContent: "center", position: "relative", overflow: "hidden" }}>
         {/* headshot */}
         <div style={{ position: "absolute", top: "50%", right: "4%", transform: "translateY(-50%)", width: "min(45vw, 520px)", borderRadius: "16px", overflow: "hidden", border: "1px solid rgba(255,182,193,0.25)", boxShadow: "0 0 80px rgba(12,16,227,0.15), 0 0 0 1px rgba(255,182,193,0.1)", animation: "drift 14s ease-in-out 0s infinite", pointerEvents: "none", zIndex: 0 }}>
-          <img src="/portfolio/ryan-headshot.jpg" alt="Ryan Gonzaga" style={{ width: "100%", height: "auto", display: "block", filter: "brightness(0.9) contrast(1.05)" }} />
+          <img src={ryanHeadshot} alt="Ryan Gonzaga" style={{ width: "100%", height: "auto", display: "block", filter: "brightness(0.9) contrast(1.05)" }} />
         </div>
         {[
           { w: 240, h: 240, bg: "rgba(255,182,193,0.07)", border: "rgba(255,182,193,0.1)", bottom: "18%", left: "3%", delay: "3s", radius: "50%" },
@@ -557,7 +562,7 @@ export default function Portfolio() {
                   role: "Livestream Producer • Emcee • DJ",
                   company: "Ordient Entertainment",
                   period: "May 2026 — Aug 2026",
-                  accent: "#0C10E3",
+                  accent: "#5B7EFF",
                   description: "Hosted and produced TikTok live streams for a dance group in West Hollywood, managing music selection, pacing, and the full viewer experience from an in-studio setup. A deeply social and people-first role: engaging live chat in real time, interacting with studio guests, and keeping energy high throughout each broadcast. Also consulted on branding and marketing strategy for the group.",
                   skills: ["Live Production", "Livestreaming", "Event Hosting", "DJ", "Audience Engagement", "On-Camera Presenting"],
                 },
@@ -582,12 +587,12 @@ export default function Portfolio() {
                   ],
                 },
                 {
-                  role: "Social Media Manager • Videographer • Photographer • Camera Operator • Editor",
+                  role: "Social Media Manager & Producer",
                   company: "North Star Boys — USA Tour",
                   period: "May 2024 — Jul 2024",
                   accent: "#F472B6",
                   description: "Produced viral short-form and long-form content for The NorthStarBoys on all social platforms. Captured, edited, collaborated, and delivered fast-turnaround social media content while on The 'CYDIA' North-America Tour 2024.",
-                  skills: ["Run & Gun", "Vertical Video", "On-Location", "Fast Turnaround", "Social Media Management", "Studio Recording", "Camera Operation"],
+                  skills: ["Fast Turnaround", "Social Media Management", "Studio Recording", "Camera Operation"],
                   videos: [
                     { title: "NSB CYDIA Tour", accent: "#F472B6", vimeoId: "1174981718", vimeoHash: "23ce46f126", thumbnail: "", thumbnailImg: nsbCydiaTour },
                     { title: "Oliver Moy — The Button", accent: "#FFB6C1", instagramId: "C8SkK7cOmkl", thumbnail: "", thumbnailImg: oliverMoy },
@@ -605,7 +610,7 @@ export default function Portfolio() {
                   role: "Content Creator & Streamer (Gaming/Esports Niche)",
                   company: "Self-employed — RG14",
                   period: "Nov 2020 — Jun 2024",
-                  accent: "#0C10E3",
+                  accent: "#5B7EFF",
                   description: <>Got my start creating viral short-form content during COVID, posting Valorant clips while pursuing competitive play. Accumulated 1.1M+ likes organically. Building and streaming on <a href="https://www.tiktok.com/@rg14___" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "underline" }}>this account</a> is what led me into video editing and content creation in the gaming, streaming, tech, and esports space.</>,
                   skills: ["Content Creation", "UGC", "Short-Form Video", "Streaming", "Community Building", "Gaming/Esports", "Data Analytics"],
                   videos: [
