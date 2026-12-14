@@ -565,6 +565,7 @@ export default function Portfolio() {
                     { title: "Customer Compilation Persona 1", accent: "#E8FF47", vimeoId: "1173905413", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
                     { title: "Customer Compilation Persona 2", accent: "#FFB6C1", vimeoId: "1173907295", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
                     { title: "Founder Voice Memo", accent: "#0C10E3", vimeoId: "1172421662", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
+                    { title: "Apple UI — Motion Graphics", accent: "#F472B6", vimeoId: "1175553459", vimeoHash: "10377d9e31", thumbnail: "", thumbnailImg: appleUIMG },
                   ],
                 },
                 {
@@ -596,7 +597,6 @@ export default function Portfolio() {
                   skills: ["Content Creation", "UGC", "Short-Form Video", "Streaming", "Community Building", "Gaming/Esports", "Data Analytics"],
                   videos: [
                     { title: "Valorant — Stereo Love Edit", accent: "#0C10E3", tiktokId: "7150907108328803626", thumbnail: "", thumbnailImg: valorantEdit },
-                    { title: "Apple UI — Motion Graphics", accent: "#F472B6", vimeoId: "1175553459", vimeoHash: "10377d9e31", thumbnail: "", thumbnailImg: appleUIMG },
                     { title: "Captions — Organic Social", accent: "#8B5CF6", vimeoId: "1190220650", vimeoHash: "f676b18d10", thumbnail: "", thumbnailImg: bayHellaTalent },
                   ],
                 },
