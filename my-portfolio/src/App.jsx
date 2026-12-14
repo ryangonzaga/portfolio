@@ -590,7 +590,7 @@ export default function Portfolio() {
                   company: "Infinite Seeking",
                   period: "Nov 2023 — Jul 2024",
                   accent: "#A78BFA",
-                  description: "Operated as a growth partner in a joint venture with Eric Abrons, driving community growth and audience expansion through content strategy, warm outreach, and social media optimization across TikTok and Instagram.",
+                  description: <>Operated as a growth partner in a joint venture with <a href="https://www.instagram.com/eric_abrons/?hl=en" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "underline" }}>Eric Abrons</a>, driving community growth and audience expansion through content strategy, warm outreach, and social media optimization across TikTok and Instagram.</>,
                   skills: ["Growth Strategy", "Community Building", "Warm Calling", "Social Media", "Content Strategy", "Analytics"],
                 },
                 {
