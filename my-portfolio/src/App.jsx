@@ -117,7 +117,7 @@ function VideoCard({ video, accent, index, onClick }) {
       )}
       <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "20px 14px 16px", background: "linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%)" }}>
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "8px" }}>
-          <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "12px", fontWeight: 500, color: hovered ? "#fff" : "rgba(255,255,255,0.7)", lineHeight: 1.3, transition: "color 0.3s ease", flex: 1 }}>{video.title}</div>
+          <div style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "12px", fontWeight: 500, color: hovered ? "#fff" : "rgba(255,255,255,0.7)", lineHeight: 1.3, transition: "color 0.3s ease", flex: 1, whiteSpace: "pre-line" }}>{video.title}</div>
           {video.duration && (
             <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "9px", fontWeight: 500, color: "rgba(255,255,255,0.45)", letterSpacing: "0.5px", flexShrink: 0, paddingBottom: "1px" }}>{video.duration}</div>
           )}
@@ -544,7 +544,7 @@ export default function Portfolio() {
                 accent: "#FFB6C1",
                 persona: "Target persona: US males ages 25-32 into gaming and nerd culture. Data confirmed this was the top-performing segment.",
                 videos: [
-                  { title: "Standard Issue Suit Bully Hook", tag: "AI Generated Hook/Script", accent: "#FFB6C1", vimeoId: "1255061999", vimeoHash: "daad86ab39", thumbnailImg: ironbloodAd1 },
+                  { title: "Standard Issue Suit\nBully Hook", tag: "AI Gen Vid Format", accent: "#FFB6C1", vimeoId: "1255061999", vimeoHash: "daad86ab39", thumbnailImg: ironbloodAd1 },
                    { title: "AI Webcam Reaction", tag: "AI Creative", accent: "#FFB6C1", vimeoId: "1255061987", vimeoHash: "655ef6d33d", thumbnailImg: ironbloodWebcamReaction },
                   { title: "Suit Burn", tag: "We Grow Your Suit: Episode POV", accent: "#0C10E3", vimeoId: "1255062002", vimeoHash: "148c5cf5b4", thumbnailImg: ironbloodAd2 },
                   { title: "Training Arc", tag: "Hook Test", accent: "#C792EA", vimeoId: "1255061983", vimeoHash: "d6a0423004", thumbnailImg: ironbloodAd3 },
