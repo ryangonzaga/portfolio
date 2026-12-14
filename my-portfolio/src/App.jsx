@@ -181,11 +181,61 @@ function ContactLink({ contact, index }) {
   );
 }
 
-function TimelineItem({ item, index }) {
+function InlineCarousel({ videos, accent, onVideoClick }) {
+  const [idx, setIdx] = useState(0);
+  const touchStartX = useRef(null);
+  const video = videos[idx];
+  const prev = () => setIdx(i => Math.max(0, i - 1));
+  const next = () => setIdx(i => Math.min(videos.length - 1, i + 1));
+  const onTouchStart = (e) => { touchStartX.current = e.touches[0].clientX; };
+  const onTouchEnd = (e) => {
+    if (touchStartX.current === null) return;
+    const dx = touchStartX.current - e.changedTouches[0].clientX;
+    if (dx > 40) next(); else if (dx < -40) prev();
+    touchStartX.current = null;
+  };
+  const btnStyle = (enabled) => ({
+    width: "28px", height: "28px", borderRadius: "50%", border: `1px solid ${enabled ? `${accent}60` : "rgba(255,255,255,0.08)"}`,
+    background: enabled ? `${accent}12` : "transparent", color: enabled ? accent : "rgba(255,255,255,0.15)",
+    cursor: enabled ? "pointer" : "default", display: "flex", alignItems: "center", justifyContent: "center",
+    flexShrink: 0, transition: "all 0.3s ease",
+  });
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "10px" }}
+      onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+      <div style={{ width: "160px" }}>
+        <VideoCard video={video} accent={accent} index={idx} onClick={onVideoClick} />
+      </div>
+      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+        <button onClick={prev} style={btnStyle(idx > 0)}>
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M6.5 2L3.5 5L6.5 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+        </button>
+        <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "9px", color: "rgba(255,255,255,0.3)", letterSpacing: "1.5px", minWidth: "36px", textAlign: "center" }}>
+          {String(idx + 1).padStart(2, "0")}/{String(videos.length).padStart(2, "0")}
+        </span>
+        <button onClick={next} style={btnStyle(idx < videos.length - 1)}>
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M3.5 2L6.5 5L3.5 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+        </button>
+      </div>
+      <div style={{ display: "flex", gap: "5px", flexWrap: "wrap", justifyContent: "center", maxWidth: "160px" }}>
+        {videos.map((_, i) => (
+          <div key={i} onClick={() => setIdx(i)} style={{
+            width: i === idx ? "16px" : "4px", height: "4px", borderRadius: "2px",
+            background: i === idx ? accent : "rgba(255,255,255,0.15)",
+            cursor: "pointer", transition: "all 0.3s ease",
+          }} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function TimelineItem({ item, index, onVideoClick }) {
   const [ref, visible] = useInView(0.1);
+  const hasVideos = item.videos && item.videos.length > 0;
   return (
     <div ref={ref} style={{
-      position: "relative", marginBottom: "48px",
+      position: "relative", marginBottom: "56px",
       opacity: visible ? 1 : 0,
       transform: visible ? "translateX(0)" : "translateX(-20px)",
       transition: `all 0.8s cubic-bezier(0.22,1,0.36,1) ${index * 0.12}s`,
@@ -198,31 +248,40 @@ function TimelineItem({ item, index }) {
         boxShadow: visible ? `0 0 12px ${item.accent}40` : "none",
         transition: "box-shadow 0.6s ease",
       }} />
-      <div style={{
-        fontFamily: "'IBM Plex Mono', monospace", fontSize: "11px", fontWeight: 400,
-        color: item.accent, letterSpacing: "1px", marginBottom: "6px", opacity: 0.85,
-      }}>{item.period}</div>
-      <div style={{
-        fontFamily: "'Syne', sans-serif", fontSize: "20px", fontWeight: 700,
-        color: "#fff", lineHeight: 1.2, marginBottom: "4px",
-      }}>{item.role}</div>
-      <div style={{
-        fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "13px", fontWeight: 400,
-        color: "rgba(255,255,255,0.6)", marginBottom: "12px",
-      }}>{item.company}</div>
-      <p style={{
-        fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "13.5px", lineHeight: 1.7,
-        color: "rgba(255,255,255,0.65)", fontWeight: 300, maxWidth: "520px", marginBottom: "14px",
-      }}>{item.description}</p>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
-        {item.skills.map((skill, j) => (
-          <span key={j} style={{
-            fontFamily: "'IBM Plex Mono', monospace", fontSize: "9px", fontWeight: 400,
-            letterSpacing: "0.8px", padding: "5px 12px", borderRadius: "100px",
-            border: `1px solid ${item.accent}20`, color: `${item.accent}aa`,
-            background: `${item.accent}08`,
-          }}>{skill}</span>
-        ))}
+      <div style={{ display: "flex", gap: "32px", alignItems: "flex-start" }}>
+        <div style={{ flex: "1 1 0", minWidth: 0 }}>
+          <div style={{
+            fontFamily: "'IBM Plex Mono', monospace", fontSize: "11px", fontWeight: 400,
+            color: item.accent, letterSpacing: "1px", marginBottom: "6px", opacity: 0.85,
+          }}>{item.period}</div>
+          <div style={{
+            fontFamily: "'Syne', sans-serif", fontSize: "20px", fontWeight: 700,
+            color: "#fff", lineHeight: 1.2, marginBottom: "4px",
+          }}>{item.role}</div>
+          <div style={{
+            fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "13px", fontWeight: 400,
+            color: "rgba(255,255,255,0.6)", marginBottom: "12px",
+          }}>{item.company}</div>
+          <p style={{
+            fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "13.5px", lineHeight: 1.7,
+            color: "rgba(255,255,255,0.65)", fontWeight: 300, marginBottom: "14px",
+          }}>{item.description}</p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+            {item.skills.map((skill, j) => (
+              <span key={j} style={{
+                fontFamily: "'IBM Plex Mono', monospace", fontSize: "9px", fontWeight: 400,
+                letterSpacing: "0.8px", padding: "5px 12px", borderRadius: "100px",
+                border: `1px solid ${item.accent}20`, color: `${item.accent}aa`,
+                background: `${item.accent}08`,
+              }}>{skill}</span>
+            ))}
+          </div>
+        </div>
+        {hasVideos && (
+          <div style={{ flexShrink: 0 }}>
+            <InlineCarousel videos={item.videos} accent={item.accent} onVideoClick={onVideoClick} />
+          </div>
+        )}
       </div>
     </div>
   );
@@ -245,6 +304,17 @@ function VideoModal({ video, onClose }) {
     }}>
       <style>{`@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }`}</style>
 
+      {/* Fullscreen button */}
+      <button onClick={() => { const el = document.getElementById("video-modal-container"); if (el) el.requestFullscreen?.(); }} style={{
+        position: "absolute", top: "20px", right: "80px",
+        background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.1)",
+        borderRadius: "50%", width: "44px", height: "44px",
+        display: "flex", alignItems: "center", justifyContent: "center",
+        cursor: "pointer", transition: "all 0.3s ease", color: "#fff", zIndex: 10001,
+      }}>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+      </button>
+
       {/* Close button */}
       <button onClick={onClose} style={{
         position: "absolute", top: "20px", right: "24px",
@@ -262,7 +332,7 @@ function VideoModal({ video, onClose }) {
       </button>
 
       {/* Video container — 9:16 aspect ratio */}
-      <div onClick={(e) => e.stopPropagation()} style={{
+      <div id="video-modal-container" onClick={(e) => e.stopPropagation()} style={{
         width: "min(360px, 85vw)", aspectRatio: "9/16",
         borderRadius: "16px", overflow: "hidden",
         background: "#0D0A1F", boxShadow: "0 20px 60px rgba(0,0,0,0.7)",
@@ -314,7 +384,7 @@ export default function Portfolio() {
     window.addEventListener("mousemove", handleMouse);
 
     // Scroll-based active section tracking
-    const sections = ["home", "work", "about", "contact"];
+    const sections = ["home", "about", "contact"];
     const observers = [];
     sections.forEach((id) => {
       const el = document.getElementById(id);
@@ -374,7 +444,7 @@ export default function Portfolio() {
       <nav className="nav-pad" style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, display: "flex", justifyContent: "space-between", alignItems: "center", background: "linear-gradient(to bottom, rgba(13,10,31,0.92) 60%, transparent)", backdropFilter: "blur(12px)", transform: loaded ? "translateY(0)" : "translateY(-100%)", transition: "transform 0.9s cubic-bezier(0.22,1,0.36,1)" }}>
         <div style={{ fontFamily: "'Syne', sans-serif", fontSize: "18px", fontWeight: 700, letterSpacing: "0.5px", cursor: "pointer", color: "#fff" }} onClick={() => scrollTo("home")}>ryan<span style={{ color: "#FFB6C1" }}>.</span></div>
         <div className="nav-links" style={{ display: "flex", gap: "36px", alignItems: "center" }}>
-          {["work", "about", "contact"].map((s) => (
+          {["about", "contact"].map((s) => (
             <button key={s} onClick={() => scrollTo(s)} style={{ background: "none", border: "none", color: activeSection === s ? "#FFB6C1" : "rgba(255,255,255,0.4)", fontFamily: "'IBM Plex Mono', monospace", fontSize: "11px", fontWeight: 400, letterSpacing: "1.5px", textTransform: "uppercase", cursor: "pointer", transition: "color 0.3s ease", padding: "4px 0", position: "relative" }}>
               {s}
               {activeSection === s && <span style={{ position: "absolute", bottom: "-2px", left: 0, right: 0, height: "1px", background: "#FFB6C1", animation: "lineGrow 0.4s ease forwards", transformOrigin: "left" }} />}
@@ -411,7 +481,7 @@ export default function Portfolio() {
             </p>
           </div>
           <div style={{ marginTop: "40px", display: "flex", gap: "16px", alignItems: "center", opacity: loaded ? 1 : 0, transform: loaded ? "translateY(0)" : "translateY(20px)", transition: "all 0.8s ease 1.1s" }}>
-            <button onClick={() => scrollTo("work")} style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "12px", fontWeight: 500, letterSpacing: "1px", textTransform: "uppercase", padding: "14px 32px", borderRadius: "100px", border: "none", background: "#0C10E3", color: "#fff", cursor: "pointer", transition: "transform 0.3s ease, box-shadow 0.3s ease" }}
+            <button onClick={() => scrollTo("about")} style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "12px", fontWeight: 500, letterSpacing: "1px", textTransform: "uppercase", padding: "14px 32px", borderRadius: "100px", border: "none", background: "#0C10E3", color: "#fff", cursor: "pointer", transition: "transform 0.3s ease, box-shadow 0.3s ease" }}
               onMouseEnter={(e) => { e.target.style.transform = "translateY(-2px)"; e.target.style.boxShadow = "0 8px 30px rgba(12,16,227,0.3)"; }}
               onMouseLeave={(e) => { e.target.style.transform = "translateY(0)"; e.target.style.boxShadow = "none"; }}
             >View Work</button>
@@ -432,21 +502,6 @@ export default function Portfolio() {
       </section>
 
       {/* MARQUEE */}
-
-      {/* WORK */}
-      <section id="work" className="section-pad">
-        <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
-          <RevealBlock>
-            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "10px", fontWeight: 500, letterSpacing: "3px", textTransform: "uppercase", color: "#FFB6C1", marginBottom: "16px", opacity: 0.8 }}>Portfolio</div>
-          </RevealBlock>
-          <RevealBlock delay={0.1} style={{ marginBottom: "64px" }}>
-            <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(36px, 5vw, 64px)", fontWeight: 800, letterSpacing: "-1px", lineHeight: 1.05 }}>
-              Selected<br /><span style={{ color: "rgba(255,255,255,0.2)" }}>Work</span>
-            </h2>
-          </RevealBlock>
-          <FeaturedCarousel onVideoClick={(video) => setActiveVideo(video)} />
-        </div>
-      </section>
 
       {/* ABOUT */}
       <section id="about" className="section-pad" style={{ borderTop: "1px solid rgba(255,255,255,0.08)", paddingTop: "80px" }}>
@@ -474,6 +529,13 @@ export default function Portfolio() {
                   accent: "#FFB6C1",
                   description: "Developed performance creative for Inkitt's Ironblood streaming platform with a sharp focus on D0 ROAS and paid subscriber conversion. Analyzed ad data daily, collaborated closely with UA managers and fellow creative strategists, and stayed ahead of competitors in the microdrama space. Automated the creative briefing pipeline using the company's internal software tools, internal AI agents, and AI video generation tools to produce and iterate creatives at scale. Through continuous data analysis we identified winning formats and hooks that drove ROAS and CTR, and were actively working to solve for CPM before the role ended.",
                   skills: ["Creative Strategy", "Generative AI", "Paid Social", "Content Strategy", "Advertising", "Campaign Development", "AI Tools"],
+                  videos: [
+                    { title: "Ironblood Ad 1", accent: "#FFB6C1", vimeoId: "1255061999", vimeoHash: "daad86ab39", thumbnail: "🎬", thumbnailImg: null },
+                    { title: "Ironblood Ad 2", accent: "#0C10E3", vimeoId: "1255062002", vimeoHash: "148c5cf5b4", thumbnail: "🎬", thumbnailImg: null },
+                    { title: "Ironblood Ad 3", accent: "#C792EA", vimeoId: "1255061983", vimeoHash: "d6a0423004", thumbnail: "🎬", thumbnailImg: null },
+                    { title: "Ironblood Ad 4", accent: "#F472B6", vimeoId: "1255061988", vimeoHash: "333bbdd746", thumbnail: "🎬", thumbnailImg: null },
+                    { title: "Ironblood Ad 5", accent: "#8B5CF6", vimeoId: "1255061994", vimeoHash: "0d8d830bf0", thumbnail: "🎬", thumbnailImg: null },
+                  ],
                 },
                 {
                   role: "Livestream Producer • Emcee • DJ",
@@ -490,6 +552,17 @@ export default function Portfolio() {
                   accent: "#8B5CF6",
                   description: "Crafting performance-driven video content across paid media, organic social, and website pages. Editing everything from UGC and influencer videos to founder-led, product-focused, storytelling, and AI-generated creatives. Collaborating closely with content creators, designers, and media buyers to shape ideas using generative AI tools, motion design, trend research, and color grading to deliver polished assets for web and mobile.",
                   skills: ["Premiere Pro", "After Effects", "Paid Social", "Content Strategy", "A/B Testing", "Capcut", "Generative AI", "Storytelling", "Davinci Resolve"],
+                  videos: [
+                    { title: "Healthcare Worker", accent: "#8B5CF6", vimeoId: "1172418121", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
+                    { title: "Couple Husband Voiceover", accent: "#FFB6C1", vimeoId: "1172428494", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
+                    { title: "Founder Crumb Ad", accent: "#0C10E3", vimeoId: "1172422431", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
+                    { title: "Founder Deadpan", accent: "#C792EA", vimeoId: "1172421703", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
+                    { title: "Most Interesting Woman in The World", accent: "#F472B6", vimeoId: "1172422458", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
+                    { title: "Unaware Storytelling Ad", accent: "#8B5CF6", vimeoId: "1173193985", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
+                    { title: "Customer Compilation Persona 1", accent: "#E8FF47", vimeoId: "1173905413", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
+                    { title: "Customer Compilation Persona 2", accent: "#FFB6C1", vimeoId: "1173907295", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
+                    { title: "Founder Voice Memo", accent: "#0C10E3", vimeoId: "1172421662", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
+                  ],
                 },
                 {
                   role: "Social Media Manager • Videographer • Photographer • Camera Operator • Editor",
@@ -498,6 +571,10 @@ export default function Portfolio() {
                   accent: "#F472B6",
                   description: "Produced vertical short-form and long-form content for The NorthStarBoys on all social platforms. Captured, edited, collaborated, and delivered fast-turnaround social media content while on The 'CYDIA' North-America Tour 2024.",
                   skills: ["Run & Gun", "Vertical Video", "On-Location", "Fast Turnaround", "Social Media Management", "Studio Recording", "Camera Operation"],
+                  videos: [
+                    { title: "NSB CYDIA Tour", accent: "#F472B6", vimeoId: "1174981718", vimeoHash: "23ce46f126", thumbnail: "", thumbnailImg: nsbCydiaTour },
+                    { title: "Oliver Moy — The Button", accent: "#FFB6C1", instagramId: "C8SkK7cOmkl", thumbnail: "", thumbnailImg: oliverMoy },
+                  ],
                 },
                 {
                   role: "Growth Operator",
@@ -514,6 +591,11 @@ export default function Portfolio() {
                   accent: "#0C10E3",
                   description: "Got my start creating viral short-form content during COVID, posting Valorant clips while pursuing competitive play. Building and streaming on this account is what led me into video editing and content creation in the gaming, streaming, tech, and esports space.",
                   skills: ["Content Creation", "UGC", "Short-Form Video", "Streaming", "Community Building", "Gaming/Esports", "Data Analytics"],
+                  videos: [
+                    { title: "Valorant — Stereo Love Edit", accent: "#0C10E3", tiktokId: "7150907108328803626", thumbnail: "", thumbnailImg: valorantEdit },
+                    { title: "Apple UI — Motion Graphics", accent: "#F472B6", vimeoId: "1175553459", vimeoHash: "10377d9e31", thumbnail: "", thumbnailImg: appleUIMG },
+                    { title: "Captions — Organic Social", accent: "#8B5CF6", vimeoId: "1190220650", vimeoHash: "f676b18d10", thumbnail: "", thumbnailImg: bayHellaTalent },
+                  ],
                 },
                 {
                   role: "Informatics Consultant & Patient Liaison",
@@ -524,7 +606,7 @@ export default function Portfolio() {
                   skills: ["Data Management", "Client Relations", "Process Optimization"],
                 },
               ].map((item, i) => (
-                <TimelineItem key={i} item={item} index={i} />
+                <TimelineItem key={i} item={item} index={i} onVideoClick={(video) => setActiveVideo(video)} />
               ))}
             </div>
           </div>
