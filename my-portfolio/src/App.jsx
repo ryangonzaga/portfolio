@@ -394,7 +394,7 @@ export default function Portfolio() {
           <div style={{ maxWidth: "880px" }}>
           <div style={{ overflow: "hidden", marginTop: "32px", maxWidth: "440px" }}>
             <p style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "18px", lineHeight: 1.75, color: "rgba(255,255,255,0.82)", fontWeight: 400, transform: loaded ? "translateY(0)" : "translateY(100%)", transition: "transform 0.9s cubic-bezier(0.22,1,0.36,1) 0.8s" }}>
-            AI Pilled Creative Strategist based in San Francisco. An Ambitious creator with a nonlinear career. <span style={{ whiteSpace: "nowrap" }}>Looking for a full time role.</span>
+            AI Pilled Creative Strategist based in San Francisco. An ambitious creator with a nonlinear career. <span style={{ whiteSpace: "nowrap" }}>Looking for a full time role.</span>
             </p>
           </div>
           <div style={{ marginTop: "40px", display: "flex", gap: "16px", alignItems: "center", opacity: loaded ? 1 : 0, transform: loaded ? "translateY(0)" : "translateY(20px)", transition: "all 0.8s ease 1.1s" }}>
@@ -419,17 +419,6 @@ export default function Portfolio() {
       </section>
 
       {/* MARQUEE */}
-      <div style={{ overflow: "hidden", whiteSpace: "nowrap", padding: "16px 0", borderTop: "1px solid rgba(255,255,255,0.04)", borderBottom: "1px solid rgba(255,255,255,0.04)" }}>
-        <div style={{ display: "inline-block", animation: "marquee 25s linear infinite" }}>
-          {[...Array(2)].map((_, rep) =>
-            ["UGC", "PAID MEDIA", "ORGANIC", "AI", "CREATIVE", "PERSONAL", "WEB ASSETS"].map((w, i) => (
-              <span key={`${rep}-${i}`} style={{ fontFamily: "'Syne', sans-serif", fontSize: "12px", fontWeight: 600, letterSpacing: "4px", color: "rgba(255,255,255,0.08)", margin: "0 48px" }}>
-                {w} <span style={{ color: "rgba(232,255,71,0.2)" }}>✦</span>
-              </span>
-            ))
-          )}
-        </div>
-      </div>
 
       {/* WORK */}
       <section id="work" className="section-pad">
@@ -470,7 +459,7 @@ export default function Portfolio() {
                   company: "Inkitt",
                   period: "Aug 2026 — Dec 2026",
                   accent: "#FFB6C1",
-                  description: "Developed performance creative for Inkitt's Ironblood streaming platform with a sharp focus on D0 ROAS and paid subscriber conversion. Analyzed ad data daily, collaborated closely with UA managers and fellow creative strategists, and stayed ahead of competitors in the microdrama space. Automated the creative briefing pipeline using internal AI agents and Claude-powered tools — generating, iterating, and launching creatives at scale. Specialized in long-form voiceover scripts and high-converting hooks informed by ongoing performance data.",
+                  description: "Developed performance creative for Inkitt's Ironblood streaming platform with a sharp focus on D0 ROAS and paid subscriber conversion. Analyzed ad data daily, collaborated closely with UA managers and fellow creative strategists, and stayed ahead of competitors in the microdrama space. Automated the creative briefing pipeline using the company's internal software tools, internal AI agents, and AI video generation tools to produce and iterate creatives at scale. Through continuous data analysis we identified winning formats and hooks that drove ROAS and CTR, and were actively working to solve for CPM before the role ended.",
                   skills: ["Creative Strategy", "Generative AI", "Paid Social", "Content Strategy", "Advertising", "Campaign Development", "AI Tools"],
                 },
                 {
