@@ -15,6 +15,7 @@ import customerCompilation1 from './assets/customer-compilation-1.png';
 import customerCompilation2 from './assets/customer-compilation-2.png';
 import founderVoiceMemo from './assets/founder-voice-memo.png';
 import ironbloodWebcamReaction from './assets/ironblood-webcam-reaction.png';
+import nsb11mViews from './assets/nsb-1-1m-views.png';
 import ryanHeadshot from './assets/ryan-headshot.jpg';
 import coupleHusbandVoiceover from './assets/couple-husband-voiceover.png';
 import ironbloodAd1 from './assets/ironblood-ad-1.png';
@@ -574,6 +575,7 @@ export default function Portfolio() {
                 videos: [
                   { title: "NSB CYDIA Tour", tag: "16.6M Views", accent: "#F472B6", vimeoId: "1174981718", vimeoHash: "23ce46f126", thumbnailImg: nsbCydiaTour },
                   { title: "Oliver Moy — The Button", tag: "3.9M Views", accent: "#FFB6C1", instagramId: "C8SkK7cOmkl", thumbnailImg: oliverMoy },
+                  { title: "NSB Live Performance", tag: "1.1M Views", accent: "#F472B6", vimeoId: "1174981695", vimeoHash: "6f0a95c6e5", thumbnailImg: nsb11mViews },
                 ],
               },
               {
