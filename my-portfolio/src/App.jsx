@@ -264,8 +264,13 @@ function TimelineItem({ item, index, onVideoClick }) {
         boxShadow: visible ? `0 0 12px ${item.accent}40` : "none",
         transition: "box-shadow 0.6s ease",
       }} />
-      <div style={{ display: "flex", gap: "32px", alignItems: "flex-start" }}>
-        <div style={{ flex: "1 1 0", minWidth: 0 }}>
+      <div className="timeline-row" style={{ display: "flex", gap: "32px", alignItems: "flex-start" }}>
+        {hasVideos && (
+          <div className="timeline-carousel" style={{ flexShrink: 0, order: 2 }}>
+            <InlineCarousel videos={item.videos} accent={item.accent} onVideoClick={onVideoClick} />
+          </div>
+        )}
+        <div style={{ flex: "1 1 0", minWidth: 0, order: 1 }}>
           <div style={{
             fontFamily: "'IBM Plex Mono', monospace", fontSize: "11px", fontWeight: 400,
             color: item.accent, letterSpacing: "1px", marginBottom: "6px", opacity: 0.85,
@@ -293,11 +298,6 @@ function TimelineItem({ item, index, onVideoClick }) {
             ))}
           </div>
         </div>
-        {hasVideos && (
-          <div style={{ flexShrink: 0 }}>
-            <InlineCarousel videos={item.videos} accent={item.accent} onVideoClick={onVideoClick} />
-          </div>
-        )}
       </div>
     </div>
   );
@@ -450,6 +450,10 @@ export default function Portfolio() {
           .hero-pad { padding: 0 20px !important; }
           .headshot-wrap { width: 200px !important; }
           .nav-links { gap: 20px !important; }
+          .timeline-row { display: block !important; }
+          .timeline-carousel { float: right; margin-left: 14px; margin-bottom: 10px; }
+          .timeline-row::after { content: ""; display: table; clear: both; }
+          .timeline-carousel-inner { width: 160px; }
         }
       `}</style>
 
@@ -460,9 +464,9 @@ export default function Portfolio() {
       <nav className="nav-pad" style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, display: "flex", justifyContent: "space-between", alignItems: "center", background: "linear-gradient(to bottom, rgba(13,10,31,0.92) 60%, transparent)", backdropFilter: "blur(12px)", transform: loaded ? "translateY(0)" : "translateY(-100%)", transition: "transform 0.9s cubic-bezier(0.22,1,0.36,1)" }}>
         <div style={{ fontFamily: "'Syne', sans-serif", fontSize: "18px", fontWeight: 700, letterSpacing: "0.5px", cursor: "pointer", color: "#fff" }} onClick={() => scrollTo("home")}>ryan<span style={{ color: "#FFB6C1" }}>.</span></div>
         <div className="nav-links" style={{ display: "flex", gap: "36px", alignItems: "center" }}>
-          {["about", "contact"].map((s) => (
+          {[["home","home"],["about","experience"],["contact","contact"]].map(([s, label]) => (
             <button key={s} onClick={() => scrollTo(s)} style={{ background: "none", border: "none", color: activeSection === s ? "#FFB6C1" : "rgba(255,255,255,0.4)", fontFamily: "'IBM Plex Mono', monospace", fontSize: "11px", fontWeight: 400, letterSpacing: "1.5px", textTransform: "uppercase", cursor: "pointer", transition: "color 0.3s ease", padding: "4px 0", position: "relative" }}>
-              {s}
+              {label}
               {activeSection === s && <span style={{ position: "absolute", bottom: "-2px", left: 0, right: 0, height: "1px", background: "#FFB6C1", animation: "lineGrow 0.4s ease forwards", transformOrigin: "left" }} />}
             </button>
           ))}
