@@ -492,7 +492,7 @@ export default function Portfolio() {
           <div style={{ maxWidth: "880px" }}>
           <div style={{ overflow: "hidden", marginTop: "32px", maxWidth: "440px" }}>
             <p style={{ fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "18px", lineHeight: 1.75, color: "rgba(255,255,255,0.82)", fontWeight: 400, transform: loaded ? "translateY(0)" : "translateY(100%)", transition: "transform 0.9s cubic-bezier(0.22,1,0.36,1) 0.8s" }}>
-            AI Pilled Creative Strategist based in San Francisco. An ambitious creator with a nonlinear career. <span style={{ whiteSpace: "nowrap" }}>Looking for a full time role.</span>
+            AI Pilled Creative Strategist based in San Francisco. An ambitious creator and growth marketer with a nonlinear career. <span style={{ whiteSpace: "nowrap" }}>Looking for a full time role.</span>
             </p>
           </div>
           <div style={{ marginTop: "40px", display: "flex", gap: "16px", alignItems: "center", opacity: loaded ? 1 : 0, transform: loaded ? "translateY(0)" : "translateY(20px)", transition: "all 0.8s ease 1.1s" }}>
@@ -569,16 +569,16 @@ export default function Portfolio() {
                   description: "Crafting performance-driven video content across paid media, organic social, and website pages. Editing everything from UGC and influencer videos to founder-led, product-focused, storytelling, and AI-generated creatives. Collaborating closely with content creators, designers, and media buyers to shape ideas using generative AI tools, motion design, trend research, and color grading to deliver polished assets for web and mobile.",
                   skills: ["Premiere Pro", "After Effects", "Paid Social", "Content Strategy", "A/B Testing", "Capcut", "Generative AI", "Storytelling", "Davinci Resolve"],
                   videos: [
+                    { title: "Founder Crumb Ad", accent: "#0C10E3", vimeoId: "1172422431", vimeoHash: "", thumbnail: "🎬", thumbnailImg: founderCrumbAd },
+                    { title: "Apple UI — Motion Graphics", accent: "#F472B6", vimeoId: "1175553459", vimeoHash: "10377d9e31", thumbnail: "", thumbnailImg: appleUIMG },
+                    { title: "Unaware Storytelling Ad", accent: "#8B5CF6", vimeoId: "1173193985", vimeoHash: "", thumbnail: "🎬", thumbnailImg: unawareStorytellingAd },
                     { title: "Healthcare Worker", accent: "#8B5CF6", vimeoId: "1172418121", vimeoHash: "", thumbnail: "🎬", thumbnailImg: healthcareWorker },
                     { title: "Couple Husband Voiceover", accent: "#FFB6C1", vimeoId: "1172428494", vimeoHash: "", thumbnail: "🎬", thumbnailImg: coupleHusbandVoiceover },
-                    { title: "Founder Crumb Ad", accent: "#0C10E3", vimeoId: "1172422431", vimeoHash: "", thumbnail: "🎬", thumbnailImg: founderCrumbAd },
                     { title: "Founder Deadpan", accent: "#C792EA", vimeoId: "1172421703", vimeoHash: "", thumbnail: "🎬", thumbnailImg: founderDeadpan },
-                    { title: "Most Interesting Woman in The World", accent: "#F472B6", vimeoId: "1172422458", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
-                    { title: "Unaware Storytelling Ad", accent: "#8B5CF6", vimeoId: "1173193985", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
-                    { title: "Customer Compilation Persona 1", accent: "#E8FF47", vimeoId: "1173905413", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
-                    { title: "Customer Compilation Persona 2", accent: "#FFB6C1", vimeoId: "1173907295", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
-                    { title: "Founder Voice Memo", accent: "#0C10E3", vimeoId: "1172421662", vimeoHash: "", thumbnail: "🎬", thumbnailImg: null },
-                    { title: "Apple UI — Motion Graphics", accent: "#F472B6", vimeoId: "1175553459", vimeoHash: "10377d9e31", thumbnail: "", thumbnailImg: appleUIMG },
+                    { title: "Most Interesting Woman in The World", accent: "#F472B6", vimeoId: "1172422458", vimeoHash: "", thumbnail: "🎬", thumbnailImg: mostInterestingWoman },
+                    { title: "Customer Compilation Persona 1", accent: "#E8FF47", vimeoId: "1173905413", vimeoHash: "", thumbnail: "🎬", thumbnailImg: customerCompilation1 },
+                    { title: "Customer Compilation Persona 2", accent: "#FFB6C1", vimeoId: "1173907295", vimeoHash: "", thumbnail: "🎬", thumbnailImg: customerCompilation2 },
+                    { title: "Founder Voice Memo", accent: "#0C10E3", vimeoId: "1172421662", vimeoHash: "", thumbnail: "🎬", thumbnailImg: founderVoiceMemo },
                   ],
                 },
                 {
@@ -586,7 +586,7 @@ export default function Portfolio() {
                   company: "North Star Boys — USA Tour",
                   period: "May 2024 — Jul 2024",
                   accent: "#F472B6",
-                  description: "Produced vertical short-form and long-form content for The NorthStarBoys on all social platforms. Captured, edited, collaborated, and delivered fast-turnaround social media content while on The 'CYDIA' North-America Tour 2024.",
+                  description: "Produced viral short-form and long-form content for The NorthStarBoys on all social platforms. Captured, edited, collaborated, and delivered fast-turnaround social media content while on The 'CYDIA' North-America Tour 2024.",
                   skills: ["Run & Gun", "Vertical Video", "On-Location", "Fast Turnaround", "Social Media Management", "Studio Recording", "Camera Operation"],
                   videos: [
                     { title: "NSB CYDIA Tour", accent: "#F472B6", vimeoId: "1174981718", vimeoHash: "23ce46f126", thumbnail: "", thumbnailImg: nsbCydiaTour },
