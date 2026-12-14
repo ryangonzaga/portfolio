@@ -464,8 +464,11 @@ export default function Portfolio() {
 
       {/* HERO */}
       <section id="home" className="hero-pad" style={{ minHeight: "100vh", display: "flex", flexDirection: "column", justifyContent: "center", position: "relative", overflow: "hidden" }}>
+        {/* headshot */}
+        <div style={{ position: "absolute", top: "50%", right: "6%", transform: "translateY(-50%)", width: "340px", height: "420px", borderRadius: "200px", overflow: "hidden", border: "1px solid rgba(255,182,193,0.25)", boxShadow: "0 0 80px rgba(12,16,227,0.15), 0 0 0 1px rgba(255,182,193,0.1)", animation: "drift 14s ease-in-out 0s infinite", pointerEvents: "none", zIndex: 0 }}>
+          <img src="/portfolio/ryan-headshot.jpg" alt="Ryan Gonzaga" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", filter: "brightness(0.9) contrast(1.05)" }} />
+        </div>
         {[
-          { w: 380, h: 380, bg: "rgba(12,16,227,0.08)", border: "rgba(12,16,227,0.12)", top: "8%", right: "8%", delay: "0s", radius: "40%" },
           { w: 240, h: 240, bg: "rgba(255,182,193,0.07)", border: "rgba(255,182,193,0.1)", bottom: "18%", left: "3%", delay: "3s", radius: "50%" },
           { w: 160, h: 160, bg: "rgba(167,139,250,0.05)", border: "rgba(167,139,250,0.08)", top: "55%", right: "20%", delay: "6s", radius: "30%" },
         ].map((s, i) => (
