@@ -14,6 +14,7 @@ import unawareStorytellingAd from './assets/unaware-storytelling-ad.png';
 import customerCompilation1 from './assets/customer-compilation-1.png';
 import customerCompilation2 from './assets/customer-compilation-2.png';
 import founderVoiceMemo from './assets/founder-voice-memo.png';
+import ironbloodWebcamReaction from './assets/ironblood-webcam-reaction.png';
 import ryanHeadshot from './assets/ryan-headshot.jpg';
 import coupleHusbandVoiceover from './assets/couple-husband-voiceover.png';
 import ironbloodAd1 from './assets/ironblood-ad-1.png';
@@ -543,6 +544,7 @@ export default function Portfolio() {
                   { title: "Ironblood Ad 4", tag: "Paid Ad", accent: "#F472B6", vimeoId: "1255061988", vimeoHash: "333bbdd746", thumbnailImg: ironbloodAd4 },
                   { title: "Ironblood Ad 5", tag: "Paid Ad", accent: "#8B5CF6", vimeoId: "1255061994", vimeoHash: "0d8d830bf0", thumbnailImg: ironbloodAd5 },
                   { title: "The Parasite Ad", tag: "Hook Test", accent: "#FFB6C1", vimeoId: "1255061966", vimeoHash: "7c61519860", thumbnailImg: inkittParasiteAd },
+                   { title: "AI Webcam Reaction", tag: "AI Creative", accent: "#FFB6C1", vimeoId: "1255061987", vimeoHash: "655ef6d33d", thumbnailImg: ironbloodWebcamReaction },
                 ],
               },
               {
