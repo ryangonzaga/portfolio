@@ -490,7 +490,7 @@ export default function Portfolio() {
           <div style={{ overflow: "hidden", marginBottom: "8px" }}>
             <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "12px", fontWeight: 400, letterSpacing: "3px", textTransform: "uppercase", color: "#FFB6C1", textShadow: "0 0 12px rgba(255,182,193,0.6)", display: "flex", alignItems: "center", gap: "12px", transform: loaded ? "translateY(0)" : "translateY(100%)", transition: "transform 0.9s cubic-bezier(0.22,1,0.36,1) 0.2s" }}>
               <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#FFB6C1", display: "inline-block", animation: "breathe 3s ease infinite" }} />
-              AI Creative Strategist · Content Creator · Growth Marketer
+              AI Creative Strategist · Growth Marketer · Content Creator
             </div>
           </div>
           <div style={{ overflow: "hidden" }}><h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(56px, 11vw, 130px)", fontWeight: 800, lineHeight: 0.92, letterSpacing: "-2px", color: "#fff", textShadow: "0 0 20px rgba(12,16,227,0.15)", transform: loaded ? "translateY(0)" : "translateY(100%)", transition: "transform 1s cubic-bezier(0.22,1,0.36,1) 0.4s" }}>Ryan</h1></div>
