@@ -449,10 +449,10 @@ export default function Portfolio() {
           .about-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
           .section-pad { padding: 80px 20px !important; }
           .nav-pad { padding: 16px 20px !important; }
-          .hero-pad { padding: 0 20px !important; }
+          .hero-pad { padding: 80px 20px 40px !important; justify-content: flex-start !important; }
           .headshot-wrap { width: 200px !important; }
           .nav-links { gap: 20px !important; }
-          .hero-headshot { top: auto !important; bottom: 6% !important; right: 2% !important; transform: none !important; animation: driftMobile 14s ease-in-out 0s infinite !important; }
+          .hero-headshot { position: relative !important; top: auto !important; bottom: auto !important; right: auto !important; left: auto !important; transform: none !important; width: 70vw !important; max-width: 260px !important; margin: 0 auto 24px !important; animation: driftMobile 14s ease-in-out 0s infinite !important; }
           .work-grid { overflow-x: auto; padding-bottom: 12px; -webkit-overflow-scrolling: touch; }
           .timeline-row { display: block !important; }
         }
@@ -509,7 +509,7 @@ export default function Portfolio() {
             <a href="/portfolio/resume.pdf" download="Resume - Ryan Gonzaga 2026.pdf" style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "12px", fontWeight: 500, letterSpacing: "1px", textTransform: "uppercase", padding: "14px 32px", borderRadius: "100px", border: "1px solid rgba(255,255,255,0.22)", background: "rgba(255,255,255,0.06)", color: "rgba(255,255,255,0.55)", cursor: "pointer", transition: "all 0.3s ease", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}
               onMouseEnter={(e) => { e.currentTarget.style.borderColor = "rgba(255,182,193,0.6)"; e.currentTarget.style.boxShadow = "0 0 18px rgba(255,182,193,0.35)"; e.currentTarget.style.color = "rgba(255,255,255,0.9)"; }}
               onMouseLeave={(e) => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.22)"; e.currentTarget.style.boxShadow = "none"; e.currentTarget.style.color = "rgba(255,255,255,0.55)"; }}>
-              ↓ Resume
+              Resume ↓
             </a>
             <button onClick={() => scrollTo("contact")} style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "12px", fontWeight: 500, letterSpacing: "1px", textTransform: "uppercase", padding: "14px 32px", borderRadius: "100px", border: "1px solid rgba(255,255,255,0.22)", background: "rgba(255,255,255,0.06)", color: "rgba(255,255,255,0.75)", cursor: "pointer", transition: "all 0.3s ease" }}
               onMouseEnter={(e) => { e.target.style.borderColor = "rgba(255,255,255,0.3)"; e.target.style.color = "#fff"; }}
