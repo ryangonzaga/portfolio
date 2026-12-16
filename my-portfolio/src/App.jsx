@@ -281,8 +281,14 @@ function TimelineItem({ item, index, onVideoClick }) {
           }}>{item.role}</div>
           <div style={{
             fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "13px", fontWeight: 400,
-            color: "rgba(255,255,255,0.6)", marginBottom: "12px",
+            color: "rgba(255,255,255,0.6)", marginBottom: item.location ? "4px" : "12px",
           }}>{item.company}</div>
+          {item.location && (
+            <div style={{
+              fontFamily: "'IBM Plex Mono', monospace", fontSize: "11px", fontWeight: 400,
+              color: "rgba(255,255,255,0.35)", marginBottom: "12px", letterSpacing: "0.5px",
+            }}>{item.location}</div>
+          )}
           <p style={{
             fontFamily: "'IBM Plex Sans', sans-serif", fontSize: "13.5px", lineHeight: 1.7,
             color: "rgba(255,255,255,0.65)", fontWeight: 300, marginBottom: "14px",
@@ -629,6 +635,7 @@ export default function Portfolio() {
                 {
                   role: "Creative Strategist",
                   company: "Inkitt",
+                  location: "San Francisco, California",
                   period: "Aug 2026 - Dec 2026",
                   accent: "#FFB6C1",
                   description: "Co-created the video marketing brand for Inkitt's Ironblood - a revolutionary AI startup in the streaming space. Ran both organic social and performance marketing simultaneously: produced 30–40 performance ad creatives per week (while also briefing and managing a team of 2-3 designers), plus daily organic posts (1 Reel/TikTok + 1 story), the majority self-produced using AI. Expert at leveraging AI to generate cost-effective social videos that go viral. Built creatives that significantly reduced ad spend CPM, driving measurable improvements in D0 ROAS and paid subscriber conversion. Automated the creative briefing pipeline using internal AI agents and AI video generation tools, collaborating with UA managers and creative strategists to identify winning formats and hooks across the microdrama space.",
@@ -638,6 +645,7 @@ export default function Portfolio() {
                 {
                   role: "Livestream Producer • Emcee • DJ",
                   company: "Ordient Entertainment",
+                  location: "Los Angeles, California",
                   period: "May 2026 - Aug 2026",
                   accent: "#5B7EFF",
                   description: "Hosted and produced TikTok live streams for a dance group in West Hollywood, managing music selection, pacing, and the full viewer experience from an in-studio setup. A deeply social and people-first role: engaging live chat in real time, interacting with studio guests, and keeping energy high throughout each broadcast. Also consulted on branding and marketing strategy for the group.",
@@ -646,6 +654,7 @@ export default function Portfolio() {
                 {
                   role: "Video Editor",
                   company: "Modern Gents",
+                  location: "Costa Mesa, California",
                   period: "Sep 2024 - Mar 2026",
                   accent: "#8B5CF6",
                   description: "Crafting performance-driven video content across paid media, organic social, and website pages. Editing everything from UGC and influencer videos to founder-led, product-focused, storytelling, and AI-generated creatives. Collaborating closely with content creators, designers, and media buyers to shape ideas using generative AI tools, motion design, trend research, and color grading to deliver polished assets for web and mobile.",
@@ -709,7 +718,7 @@ export default function Portfolio() {
       {/* FOOTER */}
       <footer className="nav-pad" style={{ borderTop: "1px solid rgba(255,255,255,0.03)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "11px", color: "rgba(255,255,255,0.15)", letterSpacing: "0.5px" }}>© 2026 Ryan Gonzaga</span>
-        <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "11px", color: "rgba(255,255,255,0.15)", letterSpacing: "0.5px" }}>Los Angeles, CA</span>
+        <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "11px", color: "rgba(255,255,255,0.15)", letterSpacing: "0.5px" }}>San Francisco, California</span>
       </footer>
 
       {/* Video Lightbox Modal */}
